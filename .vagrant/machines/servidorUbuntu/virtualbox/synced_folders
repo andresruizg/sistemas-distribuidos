@@ -1,0 +1,1 @@
+{"virtualbox":{"/home/vagrant/proyectoServidor":{"guestpath":"/home/vagrant/proyectoServidor","hostpath":"E:/prueba/proyectoservidor","disabled":false,"__vagrantfile":true},"/vagrant":{"guestpath":"/vagrant","hostpath":"E:/prueba","disabled":false,"__vagrantfile":true}}}

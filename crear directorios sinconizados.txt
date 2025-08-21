@@ -1,0 +1,286 @@
+Windows PowerShell
+Copyright (C) Microsoft Corporation. Todos los derechos reservados.
+
+Instale la versión más reciente de PowerShell para obtener nuevas características y mejoras. https://aka.ms/PSWindows
+
+PS C:\Users\Andresruiz> cd E:/prueba
+PS E:\prueba> vagrant reload
+There are errors in the configuration of this machine. Please fix
+the following errors and try again:
+
+vm:
+* The host path of the shared folder is missing: E:/proyectoCliente
+
+PS E:\prueba> vagrant ssh clienteUbuntu
+Welcome to Ubuntu 22.04.5 LTS (GNU/Linux 5.15.0-144-generic x86_64)
+
+ * Documentation:  https://help.ubuntu.com
+ * Management:     https://landscape.canonical.com
+ * Support:        https://ubuntu.com/pro
+
+ System information as of Thu Aug 21 04:10:37 AM UTC 2025
+
+  System load:           0.0
+  Usage of /:            16.4% of 30.34GB
+  Memory usage:          7%
+  Swap usage:            0%
+  Processes:             141
+  Users logged in:       0
+  IPv4 address for eth0: 10.0.2.15
+  IPv6 address for eth0: fd17:625c:f037:2:a00:27ff:fe7d:1a4a
+
+
+This system is built by the Bento project by Chef Software
+More information can be found at https://github.com/chef/bento
+
+Use of this system is acceptance of the OS vendor EULA and License Agreements.
+Last login: Fri Aug 15 00:09:40 2025 from 10.0.2.2
+vagrant@clienteUbuntu:~$ ls /home/vagrant/proyectoCliente
+ls: cannot access '/home/vagrant/proyectoCliente': No such file or directory
+vagrant@clienteUbuntu:~$ exit
+logout
+PS E:\prueba> vagrant ssh servidorUbuntu
+Welcome to Ubuntu 22.04.5 LTS (GNU/Linux 5.15.0-144-generic x86_64)
+
+ * Documentation:  https://help.ubuntu.com
+ * Management:     https://landscape.canonical.com
+ * Support:        https://ubuntu.com/pro
+
+ System information as of Thu Aug 21 04:12:08 AM UTC 2025
+
+  System load:           0.03
+  Usage of /:            18.2% of 30.34GB
+  Memory usage:          7%
+  Swap usage:            0%
+  Processes:             142
+  Users logged in:       0
+  IPv4 address for eth0: 10.0.2.15
+  IPv6 address for eth0: fd17:625c:f037:2:a00:27ff:fe7d:1a4a
+
+
+This system is built by the Bento project by Chef Software
+More information can be found at https://github.com/chef/bento
+
+Use of this system is acceptance of the OS vendor EULA and License Agreements.
+Last login: Wed Aug 20 23:41:40 2025 from 10.0.2.2
+vagrant@servidorUbuntu:~$ ls /home/vagrant/proyectoServidor
+ls: cannot access '/home/vagrant/proyectoServidor': No such file or directory
+vagrant@servidorUbuntu:~$ exit
+logout
+PS E:\prueba> mkdir E:\prueba\proyectoCliente
+
+
+    Directorio: E:\prueba
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----     20/08/2025  11:26 p. m.                proyectoCliente
+
+
+PS E:\prueba> mkdir E:\prueba\proyectoservidor
+
+
+    Directorio: E:\prueba
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----     20/08/2025  11:26 p. m.                proyectoservidor
+
+
+PS E:\prueba> vagrant reload
+There are errors in the configuration of this machine. Please fix
+the following errors and try again:
+
+vm:
+* The host path of the shared folder is missing: E:/proyectoCliente
+
+PS E:\prueba> vagrant reload
+There are errors in the configuration of this machine. Please fix
+the following errors and try again:
+
+vm:
+* The host path of the shared folder is missing: E:pruebaproyectoCliente
+
+PS E:\prueba> vagrant reload
+==> clienteUbuntu: Attempting graceful shutdown of VM...
+==> clienteUbuntu: Checking if box 'bento/ubuntu-22.04' version '202508.03.0' is up to date...
+==> clienteUbuntu: Clearing any previously set forwarded ports...
+==> clienteUbuntu: Clearing any previously set network interfaces...
+==> clienteUbuntu: Preparing network interfaces based on configuration...
+    clienteUbuntu: Adapter 1: nat
+    clienteUbuntu: Adapter 2: hostonly
+==> clienteUbuntu: Forwarding ports...
+    clienteUbuntu: 22 (guest) => 2222 (host) (adapter 1)
+==> clienteUbuntu: Booting VM...
+==> clienteUbuntu: Waiting for machine to boot. This may take a few minutes...
+    clienteUbuntu: SSH address: 127.0.0.1:2222
+    clienteUbuntu: SSH username: vagrant
+    clienteUbuntu: SSH auth method: private key
+    clienteUbuntu: Warning: Connection reset. Retrying...
+    clienteUbuntu: Warning: Connection aborted. Retrying...
+==> clienteUbuntu: Machine booted and ready!
+==> clienteUbuntu: Checking for guest additions in VM...
+==> clienteUbuntu: Setting hostname...
+==> clienteUbuntu: Configuring and enabling network interfaces...
+==> clienteUbuntu: Mounting shared folders...
+    clienteUbuntu: E:/prueba => /vagrant
+    clienteUbuntu: E:/prueba/proyectoCliente => /home/vagrant/proyectoCliente
+==> clienteUbuntu: Machine already provisioned. Run `vagrant provision` or use the `--provision`
+==> clienteUbuntu: flag to force provisioning. Provisioners marked to run always will still run.
+==> servidorUbuntu: Attempting graceful shutdown of VM...
+==> servidorUbuntu: Checking if box 'bento/ubuntu-22.04' version '202508.03.0' is up to date...
+==> servidorUbuntu: Clearing any previously set forwarded ports...
+==> servidorUbuntu: Fixed port collision for 22 => 2222. Now on port 2200.
+==> servidorUbuntu: Clearing any previously set network interfaces...
+==> servidorUbuntu: Preparing network interfaces based on configuration...
+    servidorUbuntu: Adapter 1: nat
+    servidorUbuntu: Adapter 2: hostonly
+==> servidorUbuntu: Forwarding ports...
+    servidorUbuntu: 8888 (guest) => 8888 (host) (adapter 1)
+    servidorUbuntu: 22 (guest) => 2200 (host) (adapter 1)
+==> servidorUbuntu: Booting VM...
+==> servidorUbuntu: Waiting for machine to boot. This may take a few minutes...
+    servidorUbuntu: SSH address: 127.0.0.1:2200
+    servidorUbuntu: SSH username: vagrant
+    servidorUbuntu: SSH auth method: private key
+    servidorUbuntu: Warning: Connection reset. Retrying...
+    servidorUbuntu: Warning: Connection aborted. Retrying...
+    servidorUbuntu: Warning: Connection reset. Retrying...
+==> servidorUbuntu: Machine booted and ready!
+==> servidorUbuntu: Checking for guest additions in VM...
+==> servidorUbuntu: Setting hostname...
+==> servidorUbuntu: Configuring and enabling network interfaces...
+==> servidorUbuntu: Mounting shared folders...
+    servidorUbuntu: E:/prueba => /vagrant
+    servidorUbuntu: E:/prueba/proyectoservidor => /home/vagrant/proyectoServidor
+==> servidorUbuntu: Machine already provisioned. Run `vagrant provision` or use the `--provision`
+==> servidorUbuntu: flag to force provisioning. Provisioners marked to run always will still run.
+PS E:\prueba> vagrant ssh clienteUbuntu
+Welcome to Ubuntu 22.04.5 LTS (GNU/Linux 5.15.0-144-generic x86_64)
+
+ * Documentation:  https://help.ubuntu.com
+ * Management:     https://landscape.canonical.com
+ * Support:        https://ubuntu.com/pro
+
+ System information as of Thu Aug 21 04:38:36 AM UTC 2025
+
+  System load:           0.26
+  Usage of /:            16.4% of 30.34GB
+  Memory usage:          8%
+  Swap usage:            0%
+  Processes:             157
+  Users logged in:       0
+  IPv4 address for eth0: 10.0.2.15
+  IPv6 address for eth0: fd17:625c:f037:2:a00:27ff:fe7d:1a4a
+
+
+This system is built by the Bento project by Chef Software
+More information can be found at https://github.com/chef/bento
+
+Use of this system is acceptance of the OS vendor EULA and License Agreements.
+Last login: Thu Aug 21 04:10:37 2025 from 10.0.2.2
+vagrant@clienteUbuntu:~$ ls /home/vagrant/proyectoCliente
+vagrant@clienteUbuntu:~$ echo "Hola desde Windows" > E:\prueba\proyectoCliente\hola.txt
+vagrant@clienteUbuntu:~$ ls /home/vagrant/proyectoCliente
+vagrant@clienteUbuntu:~$ cat /home/vagrant/proyectoCliente/hola.txt
+cat: /home/vagrant/proyectoCliente/hola.txt: No such file or directory
+vagrant@clienteUbuntu:~$ dir E:\prueba\proyectoCliente
+dir: cannot access 'E:pruebaproyectoCliente': No such file or directory
+vagrant@clienteUbuntu:~$ exit
+logout
+PS E:\prueba> vagrant ssh servidorUbuntu
+Welcome to Ubuntu 22.04.5 LTS (GNU/Linux 5.15.0-144-generic x86_64)
+
+ * Documentation:  https://help.ubuntu.com
+ * Management:     https://landscape.canonical.com
+ * Support:        https://ubuntu.com/pro
+
+ System information as of Thu Aug 21 04:43:35 AM UTC 2025
+
+  System load:           0.03
+  Usage of /:            18.2% of 30.34GB
+  Memory usage:          7%
+  Swap usage:            0%
+  Processes:             139
+  Users logged in:       0
+  IPv4 address for eth0: 10.0.2.15
+  IPv6 address for eth0: fd17:625c:f037:2:a00:27ff:fe7d:1a4a
+
+
+This system is built by the Bento project by Chef Software
+More information can be found at https://github.com/chef/bento
+
+Use of this system is acceptance of the OS vendor EULA and License Agreements.
+Last login: Thu Aug 21 04:12:08 2025 from 10.0.2.2
+vagrant@servidorUbuntu:~$ ls /home/vagrant/proyectoServidor
+vagrant@servidorUbuntu:~$ echo "Hola desde Windows (Servidor)" > E:\prueba\proyectoServidor\holaServidor.txt
+vagrant@servidorUbuntu:~$ ls /home/vagrant/proyectoServidor
+vagrant@servidorUbuntu:~$ cat /home/vagrant/proyectoServidor/holaServidor.txt
+cat: /home/vagrant/proyectoServidor/holaServidor.txt: No such file or directory
+vagrant@servidorUbuntu:~$ exit
+logout
+PS E:\prueba> echo "Hola desde Windows (Servidor)" > E:\prueba\proyectoServidor\holaServidor.txt
+PS E:\prueba> vagrant ssh servidorUbuntu
+Welcome to Ubuntu 22.04.5 LTS (GNU/Linux 5.15.0-144-generic x86_64)
+
+ * Documentation:  https://help.ubuntu.com
+ * Management:     https://landscape.canonical.com
+ * Support:        https://ubuntu.com/pro
+
+ System information as of Thu Aug 21 04:49:04 AM UTC 2025
+
+  System load:           0.15
+  Usage of /:            18.3% of 30.34GB
+  Memory usage:          7%
+  Swap usage:            0%
+  Processes:             143
+  Users logged in:       0
+  IPv4 address for eth0: 10.0.2.15
+  IPv6 address for eth0: fd17:625c:f037:2:a00:27ff:fe7d:1a4a
+
+
+This system is built by the Bento project by Chef Software
+More information can be found at https://github.com/chef/bento
+
+Use of this system is acceptance of the OS vendor EULA and License Agreements.
+Last login: Thu Aug 21 04:43:36 2025 from 10.0.2.2
+vagrant@servidorUbuntu:~$ ls /home/vagrant/proyectoServidor
+holaServidor.txt
+vagrant@servidorUbuntu:~$ cat /home/vagrant/proyectoServidor/holaServidor.txt
+  Hola desde Windows (Servidor)
+vagrant@servidorUbuntu:~$ exit
+logout
+PS E:\prueba> echo "Hola desde Windows (cliente)" > E:\prueba\proyectocliente\holacliente.txt
+PS E:\prueba> vagrant ssh clienteUbuntu
+Welcome to Ubuntu 22.04.5 LTS (GNU/Linux 5.15.0-144-generic x86_64)
+
+ * Documentation:  https://help.ubuntu.com
+ * Management:     https://landscape.canonical.com
+ * Support:        https://ubuntu.com/pro
+
+ System information as of Thu Aug 21 04:53:27 AM UTC 2025
+
+  System load:           0.0
+  Usage of /:            16.6% of 30.34GB
+  Memory usage:          7%
+  Swap usage:            0%
+  Processes:             141
+  Users logged in:       0
+  IPv4 address for eth0: 10.0.2.15
+  IPv6 address for eth0: fd17:625c:f037:2:a00:27ff:fe7d:1a4a
+
+
+This system is built by the Bento project by Chef Software
+More information can be found at https://github.com/chef/bento
+
+Use of this system is acceptance of the OS vendor EULA and License Agreements.
+Last login: Thu Aug 21 04:38:37 2025 from 10.0.2.2
+vagrant@clienteUbuntu:~$ ls /home/vagrant/proyectoCliente
+holacliente.txt
+vagrant@clienteUbuntu:~$ cat /home/vagrant/proyectoCliente/holacliente.txt
+  Hola desde Windows (cliente)
+vagrant@clienteUbuntu:~$ exit
+logout
+PS E:\prueba>

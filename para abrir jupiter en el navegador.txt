@@ -1,0 +1,91 @@
+Windows PowerShell
+Copyright (C) Microsoft Corporation. Todos los derechos reservados.
+
+Instale la versión más reciente de PowerShell para obtener nuevas características y mejoras. https://aka.ms/PSWindows
+
+PS C:\Users\Andresruiz> cd E:\prueba
+PS E:\prueba> vagrant reload servidorUbuntu
+==> servidorUbuntu: Attempting graceful shutdown of VM...
+==> servidorUbuntu: Checking if box 'bento/ubuntu-22.04' version '202508.03.0' is up to date...
+==> servidorUbuntu: Clearing any previously set forwarded ports...
+==> servidorUbuntu: Fixed port collision for 22 => 2222. Now on port 2200.
+==> servidorUbuntu: Clearing any previously set network interfaces...
+==> servidorUbuntu: Preparing network interfaces based on configuration...
+    servidorUbuntu: Adapter 1: nat
+    servidorUbuntu: Adapter 2: hostonly
+==> servidorUbuntu: Forwarding ports...
+    servidorUbuntu: 8888 (guest) => 8888 (host) (adapter 1)
+    servidorUbuntu: 22 (guest) => 2200 (host) (adapter 1)
+==> servidorUbuntu: Booting VM...
+==> servidorUbuntu: Waiting for machine to boot. This may take a few minutes...
+    servidorUbuntu: SSH address: 127.0.0.1:2200
+    servidorUbuntu: SSH username: vagrant
+    servidorUbuntu: SSH auth method: private key
+    servidorUbuntu: Warning: Connection reset. Retrying...
+    servidorUbuntu: Warning: Connection aborted. Retrying...
+    servidorUbuntu: Warning: Connection reset. Retrying...
+==> servidorUbuntu: Machine booted and ready!
+==> servidorUbuntu: Checking for guest additions in VM...
+==> servidorUbuntu: Setting hostname...
+==> servidorUbuntu: Configuring and enabling network interfaces...
+==> servidorUbuntu: Mounting shared folders...
+    servidorUbuntu: E:/prueba => /vagrant
+==> servidorUbuntu: Machine already provisioned. Run `vagrant provision` or use the `--provision`
+==> servidorUbuntu: flag to force provisioning. Provisioners marked to run always will still run.
+PS E:\prueba> vagrant ssh servidorUbuntu
+Welcome to Ubuntu 22.04.5 LTS (GNU/Linux 5.15.0-144-generic x86_64)
+
+ * Documentation:  https://help.ubuntu.com
+ * Management:     https://landscape.canonical.com
+ * Support:        https://ubuntu.com/pro
+
+ System information as of Sun Aug 17 06:47:32 PM UTC 2025
+
+  System load:           0.92
+  Usage of /:            18.1% of 30.34GB
+  Memory usage:          7%
+  Swap usage:            0%
+  Processes:             157
+  Users logged in:       0
+  IPv4 address for eth0: 10.0.2.15
+  IPv6 address for eth0: fd17:625c:f037:2:a00:27ff:fe7d:1a4a
+
+
+This system is built by the Bento project by Chef Software
+More information can be found at https://github.com/chef/bento
+
+Use of this system is acceptance of the OS vendor EULA and License Agreements.
+Last login: Sun Aug 17 17:59:24 2025 from 10.0.2.2
+vagrant@servidorUbuntu:~$ jupyter notebook --ip=0.0.0.0 --no-browser
+[I 2025-08-17 18:49:00.220 ServerApp] jupyter_lsp | extension was successfully linked.
+[I 2025-08-17 18:49:00.225 ServerApp] jupyter_server_terminals | extension was successfully linked.
+[I 2025-08-17 18:49:00.230 ServerApp] jupyterlab | extension was successfully linked.
+[I 2025-08-17 18:49:00.235 ServerApp] notebook | extension was successfully linked.
+[I 2025-08-17 18:49:00.936 ServerApp] notebook_shim | extension was successfully linked.
+[I 2025-08-17 18:49:00.981 ServerApp] notebook_shim | extension was successfully loaded.
+[I 2025-08-17 18:49:00.984 ServerApp] jupyter_lsp | extension was successfully loaded.
+[I 2025-08-17 18:49:00.985 ServerApp] jupyter_server_terminals | extension was successfully loaded.
+[I 2025-08-17 18:49:01.000 LabApp] JupyterLab extension loaded from /home/vagrant/.local/lib/python3.10/site-packages/jupyterlab
+[I 2025-08-17 18:49:01.000 LabApp] JupyterLab application directory is /home/vagrant/.local/share/jupyter/lab
+[I 2025-08-17 18:49:01.001 LabApp] Extension Manager is 'pypi'.
+[I 2025-08-17 18:49:01.113 ServerApp] jupyterlab | extension was successfully loaded.
+[I 2025-08-17 18:49:01.118 ServerApp] notebook | extension was successfully loaded.
+[I 2025-08-17 18:49:01.119 ServerApp] Serving notebooks from local directory: /home/vagrant
+[I 2025-08-17 18:49:01.119 ServerApp] Jupyter Server 2.16.0 is running at:
+[I 2025-08-17 18:49:01.119 ServerApp] http://servidorUbuntu:8888/tree?token=68d41b3b67934e7291f8844a48f051fb0e95114c99b29d35
+[I 2025-08-17 18:49:01.119 ServerApp]     http://127.0.0.1:8888/tree?token=68d41b3b67934e7291f8844a48f051fb0e95114c99b29d35
+[I 2025-08-17 18:49:01.119 ServerApp] Use Control-C to stop this server and shut down all kernels (twice to skip confirmation).
+[C 2025-08-17 18:49:01.125 ServerApp]
+
+    To access the server, open this file in a browser:
+        file:///home/vagrant/.local/share/jupyter/runtime/jpserver-1432-open.html
+    Or copy and paste one of these URLs:
+        http://servidorUbuntu:8888/tree?token=68d41b3b67934e7291f8844a48f051fb0e95114c99b29d35
+        http://127.0.0.1:8888/tree?token=68d41b3b67934e7291f8844a48f051fb0e95114c99b29d35
+[I 2025-08-17 18:49:01.142 ServerApp] Skipped non-installed server(s): bash-language-server, dockerfile-language-server-nodejs, javascript-typescript-langserver, jedi-language-server, julia-language-server, pyright, python-language-server, python-lsp-server, r-languageserver, sql-language-server, texlab, typescript-language-server, unified-language-server, vscode-css-languageserver-bin, vscode-html-languageserver-bin, vscode-json-languageserver-bin, yaml-language-server
+
+
+
+
+http://127.0.0.1:8888/tree?token=68d41b3b67934e7291f8844a48f051fb0e95114c99b29d35 
+es el enlace en le navegador

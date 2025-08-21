@@ -1,0 +1,6 @@
+vagrant@servidorUbuntu:~$ exit
+logout
+PS E:\prueba> Vagrant halt
+==> servidorUbuntu: Attempting graceful shutdown of VM...
+==> clienteUbuntu: Attempting graceful shutdown of VM...
+PS E:\prueba>

@@ -1,0 +1,944 @@
+PS C:\Users\Andresruiz> E:\prueba
+E:\prueba : El término 'E:\prueba' no se reconoce como
+nombre de un cmdlet, función, archivo de script o programa
+ejecutable. Compruebe si escribió correctamente el nombre
+o, si incluyó una ruta de acceso, compruebe que dicha ruta
+es correcta e inténtelo de nuevo.
+En línea: 1 Carácter: 1
++ E:\prueba
++ ~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (E:\prueba:St
+   ring) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+
+PS C:\Users\Andresruiz> ls E:\prueba
+
+
+    Directorio: E:\prueba
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----      12/08/2025  3:35 p. m.                .vagrant
+-a----      13/08/2025  7:40 p. m.           4031 como
+                                                  encender
+                                                  los servid
+                                                  ores.txt
+-a----      13/08/2025  7:21 p. m.            714 Vagrantfil
+                                                  e
+-a----      12/08/2025  3:47 p. m.          12400 Windows Po
+                                                  werShell_“
+                                                  Vagrantfil
+                                                  e”..txt
+
+
+PS C:\Users\Andresruiz> cd E:\prueba
+PS E:\prueba> vagrant up
+Bringing machine 'clienteUbuntu' up with 'virtualbox' provider...
+Bringing machine 'servidorUbuntu' up with 'virtualbox' provider...
+==> clienteUbuntu: Checking if box 'bento/ubuntu-22.04' version '202508.03.0' is up to date...
+==> clienteUbuntu: Clearing any previously set forwarded ports...
+==> clienteUbuntu: Clearing any previously set network interfaces...
+==> clienteUbuntu: Preparing network interfaces based on configuration...
+    clienteUbuntu: Adapter 1: nat
+    clienteUbuntu: Adapter 2: hostonly
+==> clienteUbuntu: Forwarding ports...
+    clienteUbuntu: 22 (guest) => 2222 (host) (adapter 1)
+==> clienteUbuntu: Booting VM...
+==> clienteUbuntu: Waiting for machine to boot. This may take a few minutes...
+    clienteUbuntu: SSH address: 127.0.0.1:2222
+    clienteUbuntu: SSH username: vagrant
+    clienteUbuntu: SSH auth method: private key
+    clienteUbuntu: Warning: Connection reset. Retrying...
+    clienteUbuntu: Warning: Connection aborted. Retrying...
+    clienteUbuntu: Warning: Connection reset. Retrying...
+==> clienteUbuntu: Machine booted and ready!
+==> clienteUbuntu: Checking for guest additions in VM...
+==> clienteUbuntu: Setting hostname...
+==> clienteUbuntu: Configuring and enabling network interfaces...
+==> clienteUbuntu: Mounting shared folders...
+    clienteUbuntu: E:/prueba => /vagrant
+==> clienteUbuntu: Machine already provisioned. Run `vagrant provision` or use the `--provision`
+==> clienteUbuntu: flag to force provisioning. Provisioners marked to run always will still run.
+==> servidorUbuntu: Checking if box 'bento/ubuntu-22.04' version '202508.03.0' is up to date...
+==> servidorUbuntu: Clearing any previously set forwarded ports...
+==> servidorUbuntu: Fixed port collision for 22 => 2222. Now on port 2200.
+==> servidorUbuntu: Clearing any previously set network interfaces...
+==> servidorUbuntu: Preparing network interfaces based on configuration...
+    servidorUbuntu: Adapter 1: nat
+    servidorUbuntu: Adapter 2: hostonly
+==> servidorUbuntu: Forwarding ports...
+    servidorUbuntu: 22 (guest) => 2200 (host) (adapter 1)
+==> servidorUbuntu: Booting VM...
+==> servidorUbuntu: Waiting for machine to boot. This may take a few minutes...
+    servidorUbuntu: SSH address: 127.0.0.1:2200
+    servidorUbuntu: SSH username: vagrant
+    servidorUbuntu: SSH auth method: private key
+    servidorUbuntu: Warning: Connection reset. Retrying...
+    servidorUbuntu: Warning: Connection aborted. Retrying...
+==> servidorUbuntu: Machine booted and ready!
+==> servidorUbuntu: Checking for guest additions in VM...
+==> servidorUbuntu: Setting hostname...
+==> servidorUbuntu: Configuring and enabling network interfaces...
+==> servidorUbuntu: Mounting shared folders...
+    servidorUbuntu: E:/prueba => /vagrant
+==> servidorUbuntu: Machine already provisioned. Run `vagrant provision` or use the `--provision`
+==> servidorUbuntu: flag to force provisioning. Provisioners marked to run always will still run.
+PS E:\prueba> vagrant status
+Current machine states:
+
+clienteUbuntu             running (virtualbox)
+servidorUbuntu            running (virtualbox)
+
+This environment represents multiple VMs. The VMs are all listed
+above with their current state. For more information about a specific
+VM, run `vagrant status NAME`.
+PS E:\prueba> vagrant ssh servidorUbuntu
+Welcome to Ubuntu 22.04.5 LTS (GNU/Linux 5.15.0-144-generic x86_64)
+
+ * Documentation:  https://help.ubuntu.com
+ * Management:     https://landscape.canonical.com
+ * Support:        https://ubuntu.com/pro
+
+ System information as of Thu Aug 14 11:52:50 PM UTC 2025
+
+  System load:           0.0
+  Usage of /:            16.4% of 30.34GB
+  Memory usage:          7%
+  Swap usage:            0%
+  Processes:             141
+  Users logged in:       0
+  IPv4 address for eth0: 10.0.2.15
+  IPv6 address for eth0: fd17:625c:f037:2:a00:27ff:fe7d:1a4a
+
+
+This system is built by the Bento project by Chef Software
+More information can be found at https://github.com/chef/bento
+
+Use of this system is acceptance of the OS vendor EULA and License Agreements.
+Last login: Thu Aug 14 00:39:28 2025 from 10.0.2.2
+vagrant@servidorUbuntu:~$ sudo -i
+root@servidorUbuntu:~# apt-get update
+Hit:1 http://us.archive.ubuntu.com/ubuntu jammy InRelease
+Get:2 http://security.ubuntu.com/ubuntu jammy-security InRelease [129 kB]
+Get:3 http://us.archive.ubuntu.com/ubuntu jammy-updates InRelease [128 kB]
+Get:4 http://us.archive.ubuntu.com/ubuntu jammy-backports InRelease [127 kB]
+Get:5 http://us.archive.ubuntu.com/ubuntu jammy-updates/main amd64 Packages [2,803 kB]
+Get:6 http://security.ubuntu.com/ubuntu jammy-security/main amd64 Packages [2,559 kB]
+Get:7 http://us.archive.ubuntu.com/ubuntu jammy-updates/universe amd64 Packages [1,226 kB]
+Get:8 http://us.archive.ubuntu.com/ubuntu jammy-backports/universe amd64 Packages [30.0 kB]
+Get:9 http://us.archive.ubuntu.com/ubuntu jammy-backports/universe Translation-en [16.6 kB]
+Get:10 http://security.ubuntu.com/ubuntu jammy-security/main Translation-en [380 kB]
+Get:11 http://security.ubuntu.com/ubuntu jammy-security/universe amd64 Packages [994 kB]
+Get:12 http://security.ubuntu.com/ubuntu jammy-security/universe Translation-en [217 kB]
+Fetched 8,610 kB in 5s (1,770 kB/s)
+Reading package lists... Done
+root@servidorUbuntu:~# apt-get install -y net-tools
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+net-tools is already the newest version (1.60+git20181103.0eebece-1ubuntu5.4).
+0 upgraded, 0 newly installed, 0 to remove and 11 not upgraded.
+root@servidorUbuntu:~# apt-get install -y vim
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+vim is already the newest version (2:8.2.3995-1ubuntu2.24).
+0 upgraded, 0 newly installed, 0 to remove and 11 not upgraded.
+root@servidorUbuntu:~# exit
+logout
+vagrant@servidorUbuntu:~$ exit
+logout
+PS E:\prueba> vagrant ssh clienteUbuntu
+Welcome to Ubuntu 22.04.5 LTS (GNU/Linux 5.15.0-144-generic x86_64)
+
+ * Documentation:  https://help.ubuntu.com
+ * Management:     https://landscape.canonical.com
+ * Support:        https://ubuntu.com/pro
+
+ System information as of Fri Aug 15 12:09:39 AM UTC 2025
+
+  System load:           0.0
+  Usage of /:            16.4% of 30.34GB
+  Memory usage:          8%
+  Swap usage:            0%
+  Processes:             140
+  Users logged in:       0
+  IPv4 address for eth0: 10.0.2.15
+  IPv6 address for eth0: fd17:625c:f037:2:a00:27ff:fe7d:1a4a
+
+
+This system is built by the Bento project by Chef Software
+More information can be found at https://github.com/chef/bento
+
+Use of this system is acceptance of the OS vendor EULA and License Agreements.
+Last login: Tue Aug 12 20:49:49 2025 from 10.0.2.2
+vagrant@clienteUbuntu:~$ ifconfig
+eth0: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 1500
+        inet 10.0.2.15  netmask 255.255.255.0  broadcast 10.0.2.255
+        inet6 fd17:625c:f037:2:a00:27ff:fe7d:1a4a  prefixlen 64  scopeid 0x0<global>
+        inet6 fe80::a00:27ff:fe7d:1a4a  prefixlen 64  scopeid 0x20<link>
+        ether 08:00:27:7d:1a:4a  txqueuelen 1000  (Ethernet)
+        RX packets 1194  bytes 452834 (452.8 KB)
+        RX errors 0  dropped 0  overruns 0  frame 0
+        TX packets 787  bytes 129267 (129.2 KB)
+        TX errors 0  dropped 0 overruns 0  carrier 0  collisions 0
+
+eth1: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 1500
+        inet 192.168.100.2  netmask 255.255.255.0  broadcast 192.168.100.255
+        inet6 fe80::a00:27ff:fe79:e516  prefixlen 64  scopeid 0x20<link>
+        ether 08:00:27:79:e5:16  txqueuelen 1000  (Ethernet)
+        RX packets 0  bytes 0 (0.0 B)
+        RX errors 0  dropped 0  overruns 0  frame 0
+        TX packets 20  bytes 1556 (1.5 KB)
+        TX errors 0  dropped 0 overruns 0  carrier 0  collisions 0
+
+lo: flags=73<UP,LOOPBACK,RUNNING>  mtu 65536
+        inet 127.0.0.1  netmask 255.0.0.0
+        inet6 ::1  prefixlen 128  scopeid 0x10<host>
+        loop  txqueuelen 1000  (Local Loopback)
+        RX packets 28  bytes 2400 (2.4 KB)
+        RX errors 0  dropped 0  overruns 0  frame 0
+        TX packets 28  bytes 2400 (2.4 KB)
+        TX errors 0  dropped 0 overruns 0  carrier 0  collisions 0
+
+vagrant@clienteUbuntu:~$ ping -c 4 192.168.100.3
+PING 192.168.100.3 (192.168.100.3) 56(84) bytes of data.
+64 bytes from 192.168.100.3: icmp_seq=1 ttl=64 time=2.72 ms
+64 bytes from 192.168.100.3: icmp_seq=2 ttl=64 time=1.01 ms
+64 bytes from 192.168.100.3: icmp_seq=3 ttl=64 time=1.19 ms
+64 bytes from 192.168.100.3: icmp_seq=4 ttl=64 time=3.71 ms
+
+--- 192.168.100.3 ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3007ms
+rtt min/avg/max/mdev = 1.012/2.158/3.710/1.113 ms
+vagrant@clienteUbuntu:~$ exit
+logout
+PS E:\prueba> vagrant ssh servidorUbuntu
+Welcome to Ubuntu 22.04.5 LTS (GNU/Linux 5.15.0-144-generic x86_64)
+
+ * Documentation:  https://help.ubuntu.com
+ * Management:     https://landscape.canonical.com
+ * Support:        https://ubuntu.com/pro
+
+ System information as of Fri Aug 15 12:13:34 AM UTC 2025
+
+  System load:           0.01
+  Usage of /:            16.4% of 30.34GB
+  Memory usage:          8%
+  Swap usage:            0%
+  Processes:             143
+  Users logged in:       0
+  IPv4 address for eth0: 10.0.2.15
+  IPv6 address for eth0: fd17:625c:f037:2:a00:27ff:fe7d:1a4a
+
+
+This system is built by the Bento project by Chef Software
+More information can be found at https://github.com/chef/bento
+
+Use of this system is acceptance of the OS vendor EULA and License Agreements.
+Last login: Thu Aug 14 23:52:51 2025 from 10.0.2.2
+vagrant@servidorUbuntu:~$ ping -c 4 192.168.100.2
+PING 192.168.100.2 (192.168.100.2) 56(84) bytes of data.
+64 bytes from 192.168.100.2: icmp_seq=1 ttl=64 time=1.44 ms
+64 bytes from 192.168.100.2: icmp_seq=2 ttl=64 time=5.23 ms
+64 bytes from 192.168.100.2: icmp_seq=3 ttl=64 time=2.90 ms
+64 bytes from 192.168.100.2: icmp_seq=4 ttl=64 time=2.56 ms
+
+--- 192.168.100.2 ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3012ms
+rtt min/avg/max/mdev = 1.437/3.033/5.234/1.381 ms
+vagrant@servidorUbuntu:~$ sudo apt-get update
+Hit:1 http://security.ubuntu.com/ubuntu jammy-security InRelease
+Hit:2 http://us.archive.ubuntu.com/ubuntu jammy InRelease
+Hit:3 http://us.archive.ubuntu.com/ubuntu jammy-updates InRelease
+Hit:4 http://us.archive.ubuntu.com/ubuntu jammy-backports InRelease
+Reading package lists... Done
+vagrant@servidorUbuntu:~$ sudo apt install python3-pip -y
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+The following additional packages will be installed:
+  build-essential cpp cpp-11 dpkg-dev fakeroot
+  fontconfig-config fonts-dejavu-core g++ g++-11 gcc gcc-11
+  gcc-11-base javascript-common libalgorithm-diff-perl
+  libalgorithm-diff-xs-perl libalgorithm-merge-perl
+  libasan6 libatomic1 libc-dev-bin libc-devtools libc6-dev
+  libcc1-0 libcrypt-dev libdeflate0 libdpkg-perl
+  libexpat1-dev libfakeroot libfile-fcntllock-perl
+  libfontconfig1 libgcc-11-dev libgd3 libgomp1 libisl23
+  libitm1 libjbig0 libjpeg-turbo8 libjpeg8 libjs-jquery
+  libjs-sphinxdoc libjs-underscore liblsan0 libmpc3
+  libnsl-dev libpython3-dev libpython3.10-dev libquadmath0
+  libstdc++-11-dev libtiff5 libtirpc-dev libtsan0 libubsan1
+  libwebp7 libx11-6 libx11-data libxau6 libxcb1 libxdmcp6
+  libxpm4 linux-libc-dev lto-disabled-list make
+  manpages-dev python3-dev python3-wheel python3.10-dev
+  rpcsvc-proto zlib1g-dev
+Suggested packages:
+  cpp-doc gcc-11-locales debian-keyring g++-multilib
+  g++-11-multilib gcc-11-doc gcc-multilib autoconf automake
+  libtool flex bison gdb gcc-doc gcc-11-multilib apache2
+  | lighttpd | httpd glibc-doc bzr libgd-tools
+  libstdc++-11-doc make-doc
+The following NEW packages will be installed:
+  build-essential cpp cpp-11 dpkg-dev fakeroot
+  fontconfig-config fonts-dejavu-core g++ g++-11 gcc gcc-11
+  gcc-11-base javascript-common libalgorithm-diff-perl
+  libalgorithm-diff-xs-perl libalgorithm-merge-perl
+  libasan6 libatomic1 libc-dev-bin libc-devtools libc6-dev
+  libcc1-0 libcrypt-dev libdeflate0 libdpkg-perl
+  libexpat1-dev libfakeroot libfile-fcntllock-perl
+  libfontconfig1 libgcc-11-dev libgd3 libgomp1 libisl23
+  libitm1 libjbig0 libjpeg-turbo8 libjpeg8 libjs-jquery
+  libjs-sphinxdoc libjs-underscore liblsan0 libmpc3
+  libnsl-dev libpython3-dev libpython3.10-dev libquadmath0
+  libstdc++-11-dev libtiff5 libtirpc-dev libtsan0 libubsan1
+  libwebp7 libx11-6 libx11-data libxau6 libxcb1 libxdmcp6
+  libxpm4 linux-libc-dev lto-disabled-list make
+  manpages-dev python3-dev python3-pip python3-wheel
+  python3.10-dev rpcsvc-proto zlib1g-dev
+0 upgraded, 68 newly installed, 0 to remove and 11 not upgraded.
+Need to get 72.1 MB of archives.
+After this operation, 242 MB of additional disk space will be used.
+Get:1 http://us.archive.ubuntu.com/ubuntu jammy/main amd64 libxau6 amd64 1:1.0.9-1build5 [7,634 B]
+Get:2 http://us.archive.ubuntu.com/ubuntu jammy/main amd64 libxdmcp6 amd64 1:1.1.3-0ubuntu5 [10.9 kB]
+Get:3 http://us.archive.ubuntu.com/ubuntu jammy/main amd64 libxcb1 amd64 1.14-3ubuntu3 [49.0 kB]
+Get:4 http://us.archive.ubuntu.com/ubuntu jammy-updates/main amd64 libx11-data all 2:1.7.5-1ubuntu0.3 [120 kB]
+Get:5 http://us.archive.ubuntu.com/ubuntu jammy-updates/main amd64 libx11-6 amd64 2:1.7.5-1ubuntu0.3 [667 kB]
+Get:6 http://us.archive.ubuntu.com/ubuntu jammy-updates/main amd64 libc-dev-bin amd64 2.35-0ubuntu3.10 [20.3 kB]
+Get:7 http://us.archive.ubuntu.com/ubuntu jammy-updates/main amd64 linux-libc-dev amd64 5.15.0-151.161 [1,318 kB]
+Get:8 http://us.archive.ubuntu.com/ubuntu jammy/main amd64 libcrypt-dev amd64 1:4.4.27-1 [112 kB]
+Get:9 http://us.archive.ubuntu.com/ubuntu jammy/main amd64 rpcsvc-proto amd64 1.4.2-0ubuntu6 [68.5 kB]
+Get:10 http://us.archive.ubuntu.com/ubuntu jammy-updates/main amd64 libtirpc-dev amd64 1.3.2-2ubuntu0.1 [192 kB]
+Get:11 http://us.archive.ubuntu.com/ubuntu jammy/main amd64 libnsl-dev amd64 1.3.0-2build2 [71.3 kB]
+Get:12 http://us.archive.ubuntu.com/ubuntu jammy-updates/main amd64 libc6-dev amd64 2.35-0ubuntu3.10 [2,100 kB]
+Get:13 http://us.archive.ubuntu.com/ubuntu jammy-updates/main amd64 gcc-11-base amd64 11.4.0-1ubuntu1~22.04 [20.2 kB]
+Get:14 http://us.archive.ubuntu.com/ubuntu jammy/main amd64 libisl23 amd64 0.24-2build1 [727 kB]
+Get:15 http://us.archive.ubuntu.com/ubuntu jammy/main amd64 libmpc3 amd64 1.2.1-2build1 [46.9 kB]
+Get:16 http://us.archive.ubuntu.com/ubuntu jammy-updates/main amd64 cpp-11 amd64 11.4.0-1ubuntu1~22.04 [10.0 MB]
+Get:17 http://us.archive.ubuntu.com/ubuntu jammy/main amd64 cpp amd64 4:11.2.0-1ubuntu1 [27.7 kB]
+Get:18 http://us.archive.ubuntu.com/ubuntu jammy-updates/main amd64 libcc1-0 amd64 12.3.0-1ubuntu1~22.04 [48.3 kB]
+Get:19 http://us.archive.ubuntu.com/ubuntu jammy-updates/main amd64 libgomp1 amd64 12.3.0-1ubuntu1~22.04 [126 kB]
+Get:20 http://us.archive.ubuntu.com/ubuntu jammy-updates/main amd64 libitm1 amd64 12.3.0-1ubuntu1~22.04 [30.2 kB]
+Get:21 http://us.archive.ubuntu.com/ubuntu jammy-updates/main amd64 libatomic1 amd64 12.3.0-1ubuntu1~22.04 [10.4 kB]
+Get:22 http://us.archive.ubuntu.com/ubuntu jammy-updates/main amd64 libasan6 amd64 11.4.0-1ubuntu1~22.04 [2,282 kB]
+Get:23 http://us.archive.ubuntu.com/ubuntu jammy-updates/main amd64 liblsan0 amd64 12.3.0-1ubuntu1~22.04 [1,069 kB]
+Get:24 http://us.archive.ubuntu.com/ubuntu jammy-updates/main amd64 libtsan0 amd64 11.4.0-1ubuntu1~22.04 [2,260 kB]
+Get:25 http://us.archive.ubuntu.com/ubuntu jammy-updates/main amd64 libubsan1 amd64 12.3.0-1ubuntu1~22.04 [976 kB]
+Get:26 http://us.archive.ubuntu.com/ubuntu jammy-updates/main amd64 libquadmath0 amd64 12.3.0-1ubuntu1~22.04 [154 kB]
+Get:27 http://us.archive.ubuntu.com/ubuntu jammy-updates/main amd64 libgcc-11-dev amd64 11.4.0-1ubuntu1~22.04 [2,517 kB]
+Get:28 http://us.archive.ubuntu.com/ubuntu jammy-updates/main amd64 gcc-11 amd64 11.4.0-1ubuntu1~22.04 [20.1 MB]
+Get:29 http://us.archive.ubuntu.com/ubuntu jammy/main amd64 gcc amd64 4:11.2.0-1ubuntu1 [5,112 B]
+Get:30 http://us.archive.ubuntu.com/ubuntu jammy-updates/main amd64 libstdc++-11-dev amd64 11.4.0-1ubuntu1~22.04 [2,101 kB]
+Get:31 http://us.archive.ubuntu.com/ubuntu jammy-updates/main amd64 g++-11 amd64 11.4.0-1ubuntu1~22.04 [11.4 MB]
+Get:32 http://us.archive.ubuntu.com/ubuntu jammy/main amd64 g++ amd64 4:11.2.0-1ubuntu1 [1,412 B]
+Get:33 http://us.archive.ubuntu.com/ubuntu jammy/main amd64 make amd64 4.3-4.1build1 [180 kB]
+Get:34 http://us.archive.ubuntu.com/ubuntu jammy-updates/main amd64 libdpkg-perl all 1.21.1ubuntu2.3 [237 kB]
+Get:35 http://us.archive.ubuntu.com/ubuntu jammy/main amd64 lto-disabled-list all 24 [12.5 kB]
+Get:36 http://us.archive.ubuntu.com/ubuntu jammy-updates/main amd64 dpkg-dev all 1.21.1ubuntu2.3 [922 kB]
+Get:37 http://us.archive.ubuntu.com/ubuntu jammy/main amd64 build-essential amd64 12.9ubuntu3 [4,744 B]
+Get:38 http://us.archive.ubuntu.com/ubuntu jammy/main amd64 libfakeroot amd64 1.28-1ubuntu1 [31.5 kB]
+Get:39 http://us.archive.ubuntu.com/ubuntu jammy/main amd64 fakeroot amd64 1.28-1ubuntu1 [60.4 kB]
+Get:40 http://us.archive.ubuntu.com/ubuntu jammy/main amd64 fonts-dejavu-core all 2.37-2build1 [1,041 kB]
+Get:41 http://us.archive.ubuntu.com/ubuntu jammy/main amd64 fontconfig-config all 2.13.1-4.2ubuntu5 [29.1 kB]
+Get:42 http://us.archive.ubuntu.com/ubuntu jammy/main amd64 javascript-common all 11+nmu1 [5,936 B]
+Get:43 http://us.archive.ubuntu.com/ubuntu jammy/main amd64 libalgorithm-diff-perl all 1.201-1 [41.8 kB]
+Get:44 http://us.archive.ubuntu.com/ubuntu jammy/main amd64 libalgorithm-diff-xs-perl amd64 0.04-6build3 [11.9 kB]
+Get:45 http://us.archive.ubuntu.com/ubuntu jammy/main amd64 libalgorithm-merge-perl all 0.08-3 [12.0 kB]
+Get:46 http://us.archive.ubuntu.com/ubuntu jammy/main amd64 libfontconfig1 amd64 2.13.1-4.2ubuntu5 [131 kB]
+Get:47 http://us.archive.ubuntu.com/ubuntu jammy/main amd64 libjpeg-turbo8 amd64 2.1.2-0ubuntu1 [134 kB]
+Get:48 http://us.archive.ubuntu.com/ubuntu jammy/main amd64 libjpeg8 amd64 8c-2ubuntu10 [2,264 B]
+Get:49 http://us.archive.ubuntu.com/ubuntu jammy/main amd64 libdeflate0 amd64 1.10-2 [70.9 kB]
+Get:50 http://us.archive.ubuntu.com/ubuntu jammy-updates/main amd64 libjbig0 amd64 2.1-3.1ubuntu0.22.04.1 [29.2 kB]
+Get:51 http://us.archive.ubuntu.com/ubuntu jammy-updates/main amd64 libwebp7 amd64 1.2.2-2ubuntu0.22.04.2 [206 kB]
+Get:52 http://us.archive.ubuntu.com/ubuntu jammy-updates/main amd64 libtiff5 amd64 4.3.0-6ubuntu0.10 [185 kB]
+Get:53 http://us.archive.ubuntu.com/ubuntu jammy-updates/main amd64 libxpm4 amd64 1:3.5.12-1ubuntu0.22.04.2 [36.7 kB]
+Get:54 http://us.archive.ubuntu.com/ubuntu jammy-updates/main amd64 libgd3 amd64 2.3.0-2ubuntu2.3 [129 kB]
+Get:55 http://us.archive.ubuntu.com/ubuntu jammy-updates/main amd64 libc-devtools amd64 2.35-0ubuntu3.10 [29.0 kB]
+Get:56 http://us.archive.ubuntu.com/ubuntu jammy-updates/main amd64 libexpat1-dev amd64 2.4.7-1ubuntu0.6 [148 kB]
+Get:57 http://us.archive.ubuntu.com/ubuntu jammy/main amd64 libfile-fcntllock-perl amd64 0.22-3build7 [33.9 kB]
+Get:58 http://us.archive.ubuntu.com/ubuntu jammy/main amd64 libjs-jquery all 3.6.0+dfsg+~3.5.13-1 [321 kB]
+Get:59 http://us.archive.ubuntu.com/ubuntu jammy/main amd64 libjs-underscore all 1.13.2~dfsg-2 [118 kB]
+Get:60 http://us.archive.ubuntu.com/ubuntu jammy/main amd64 libjs-sphinxdoc all 4.3.2-1 [139 kB]
+Get:61 http://us.archive.ubuntu.com/ubuntu jammy-updates/main amd64 zlib1g-dev amd64 1:1.2.11.dfsg-2ubuntu9.2 [164 kB]
+Get:62 http://us.archive.ubuntu.com/ubuntu jammy-updates/main amd64 libpython3.10-dev amd64 3.10.12-1~22.04.10 [4,763 kB]
+Get:63 http://us.archive.ubuntu.com/ubuntu jammy-updates/main amd64 libpython3-dev amd64 3.10.6-1~22.04.1 [7,064 B]
+Get:64 http://us.archive.ubuntu.com/ubuntu jammy/main amd64 manpages-dev all 5.10-1ubuntu1 [2,309 kB]
+Get:65 http://us.archive.ubuntu.com/ubuntu jammy-updates/main amd64 python3.10-dev amd64 3.10.12-1~22.04.10 [508 kB]
+Get:66 http://us.archive.ubuntu.com/ubuntu jammy-updates/main amd64 python3-dev amd64 3.10.6-1~22.04.1 [26.0 kB]
+Get:67 http://us.archive.ubuntu.com/ubuntu jammy-updates/universe amd64 python3-wheel all 0.37.1-2ubuntu0.22.04.1 [32.0 kB]
+Get:68 http://us.archive.ubuntu.com/ubuntu jammy-updates/universe amd64 python3-pip all 22.0.2+dfsg-1ubuntu0.6 [1,306 kB]
+Fetched 72.1 MB in 26s (2,753 kB/s)
+Extracting templates from packages: 100%
+Selecting previously unselected package libxau6:amd64.
+(Reading database ... 45288 files and directories currently installed.)
+Preparing to unpack .../00-libxau6_1%3a1.0.9-1build5_amd64.deb ...
+Unpacking libxau6:amd64 (1:1.0.9-1build5) ...
+Selecting previously unselected package libxdmcp6:amd64.
+Preparing to unpack .../01-libxdmcp6_1%3a1.1.3-0ubuntu5_amd64.deb ...
+Unpacking libxdmcp6:amd64 (1:1.1.3-0ubuntu5) ...
+Selecting previously unselected package libxcb1:amd64.
+Preparing to unpack .../02-libxcb1_1.14-3ubuntu3_amd64.deb ...
+Unpacking libxcb1:amd64 (1.14-3ubuntu3) ...
+Selecting previously unselected package libx11-data.
+Preparing to unpack .../03-libx11-data_2%3a1.7.5-1ubuntu0.3_all.deb ...
+Unpacking libx11-data (2:1.7.5-1ubuntu0.3) ...
+Selecting previously unselected package libx11-6:amd64.
+Preparing to unpack .../04-libx11-6_2%3a1.7.5-1ubuntu0.3_amd64.deb ...
+Unpacking libx11-6:amd64 (2:1.7.5-1ubuntu0.3) ...
+Selecting previously unselected package libc-dev-bin.
+Preparing to unpack .../05-libc-dev-bin_2.35-0ubuntu3.10_amd64.deb ...
+Unpacking libc-dev-bin (2.35-0ubuntu3.10) ...
+Selecting previously unselected package linux-libc-dev:amd64.
+Preparing to unpack .../06-linux-libc-dev_5.15.0-151.161_amd64.deb ...
+Unpacking linux-libc-dev:amd64 (5.15.0-151.161) ...
+Selecting previously unselected package libcrypt-dev:amd64.
+Preparing to unpack .../07-libcrypt-dev_1%3a4.4.27-1_amd64.deb ...
+Unpacking libcrypt-dev:amd64 (1:4.4.27-1) ...
+Selecting previously unselected package rpcsvc-proto.
+Preparing to unpack .../08-rpcsvc-proto_1.4.2-0ubuntu6_amd64.deb ...
+Unpacking rpcsvc-proto (1.4.2-0ubuntu6) ...
+Selecting previously unselected package libtirpc-dev:amd64.
+Preparing to unpack .../09-libtirpc-dev_1.3.2-2ubuntu0.1_amd64.deb ...
+Unpacking libtirpc-dev:amd64 (1.3.2-2ubuntu0.1) ...
+Selecting previously unselected package libnsl-dev:amd64.
+Preparing to unpack .../10-libnsl-dev_1.3.0-2build2_amd64.deb ...
+Unpacking libnsl-dev:amd64 (1.3.0-2build2) ...
+Selecting previously unselected package libc6-dev:amd64.
+Preparing to unpack .../11-libc6-dev_2.35-0ubuntu3.10_amd64.deb ...
+Unpacking libc6-dev:amd64 (2.35-0ubuntu3.10) ...
+Selecting previously unselected package gcc-11-base:amd64.
+Preparing to unpack .../12-gcc-11-base_11.4.0-1ubuntu1~22.04_amd64.deb ...
+Unpacking gcc-11-base:amd64 (11.4.0-1ubuntu1~22.04) ...
+Selecting previously unselected package libisl23:amd64.
+Preparing to unpack .../13-libisl23_0.24-2build1_amd64.deb ...
+Unpacking libisl23:amd64 (0.24-2build1) ...
+Selecting previously unselected package libmpc3:amd64.
+Preparing to unpack .../14-libmpc3_1.2.1-2build1_amd64.deb ...
+Unpacking libmpc3:amd64 (1.2.1-2build1) ...
+Selecting previously unselected package cpp-11.
+Preparing to unpack .../15-cpp-11_11.4.0-1ubuntu1~22.04_amd64.deb ...
+Unpacking cpp-11 (11.4.0-1ubuntu1~22.04) ...
+Selecting previously unselected package cpp.
+Preparing to unpack .../16-cpp_4%3a11.2.0-1ubuntu1_amd64.deb ...
+Unpacking cpp (4:11.2.0-1ubuntu1) ...
+Selecting previously unselected package libcc1-0:amd64.
+Preparing to unpack .../17-libcc1-0_12.3.0-1ubuntu1~22.04_amd64.deb ...
+Unpacking libcc1-0:amd64 (12.3.0-1ubuntu1~22.04) ...
+Selecting previously unselected package libgomp1:amd64.
+Preparing to unpack .../18-libgomp1_12.3.0-1ubuntu1~22.04_amd64.deb ...
+Unpacking libgomp1:amd64 (12.3.0-1ubuntu1~22.04) ...
+Selecting previously unselected package libitm1:amd64.
+Preparing to unpack .../19-libitm1_12.3.0-1ubuntu1~22.04_amd64.deb ...
+Unpacking libitm1:amd64 (12.3.0-1ubuntu1~22.04) ...
+Selecting previously unselected package libatomic1:amd64.
+Preparing to unpack .../20-libatomic1_12.3.0-1ubuntu1~22.04_amd64.deb ...
+Unpacking libatomic1:amd64 (12.3.0-1ubuntu1~22.04) ...
+Selecting previously unselected package libasan6:amd64.
+Preparing to unpack .../21-libasan6_11.4.0-1ubuntu1~22.04_amd64.deb ...
+Unpacking libasan6:amd64 (11.4.0-1ubuntu1~22.04) ...
+Selecting previously unselected package liblsan0:amd64.
+Preparing to unpack .../22-liblsan0_12.3.0-1ubuntu1~22.04_amd64.deb ...
+Unpacking liblsan0:amd64 (12.3.0-1ubuntu1~22.04) ...
+Selecting previously unselected package libtsan0:amd64.
+Preparing to unpack .../23-libtsan0_11.4.0-1ubuntu1~22.04_amd64.deb ...
+Unpacking libtsan0:amd64 (11.4.0-1ubuntu1~22.04) ...
+Selecting previously unselected package libubsan1:amd64.
+Preparing to unpack .../24-libubsan1_12.3.0-1ubuntu1~22.04_amd64.deb ...
+Unpacking libubsan1:amd64 (12.3.0-1ubuntu1~22.04) ...
+Selecting previously unselected package libquadmath0:amd64.
+Preparing to unpack .../25-libquadmath0_12.3.0-1ubuntu1~22.04_amd64.deb ...
+Unpacking libquadmath0:amd64 (12.3.0-1ubuntu1~22.04) ...
+Selecting previously unselected package libgcc-11-dev:amd64.
+Preparing to unpack .../26-libgcc-11-dev_11.4.0-1ubuntu1~22.04_amd64.deb ...
+Unpacking libgcc-11-dev:amd64 (11.4.0-1ubuntu1~22.04) ...
+Selecting previously unselected package gcc-11.
+Preparing to unpack .../27-gcc-11_11.4.0-1ubuntu1~22.04_amd64.deb ...
+Unpacking gcc-11 (11.4.0-1ubuntu1~22.04) ...
+Selecting previously unselected package gcc.
+Preparing to unpack .../28-gcc_4%3a11.2.0-1ubuntu1_amd64.deb ...
+Unpacking gcc (4:11.2.0-1ubuntu1) ...
+Selecting previously unselected package libstdc++-11-dev:amd64.
+Preparing to unpack .../29-libstdc++-11-dev_11.4.0-1ubuntu1~22.04_amd64.deb ...
+Unpacking libstdc++-11-dev:amd64 (11.4.0-1ubuntu1~22.04) ...
+Selecting previously unselected package g++-11.
+Preparing to unpack .../30-g++-11_11.4.0-1ubuntu1~22.04_amd64.deb ...
+Unpacking g++-11 (11.4.0-1ubuntu1~22.04) ...
+Selecting previously unselected package g++.
+Preparing to unpack .../31-g++_4%3a11.2.0-1ubuntu1_amd64.deb ...
+Unpacking g++ (4:11.2.0-1ubuntu1) ...
+Selecting previously unselected package make.
+Preparing to unpack .../32-make_4.3-4.1build1_amd64.deb ...
+Unpacking make (4.3-4.1build1) ...
+Selecting previously unselected package libdpkg-perl.
+Preparing to unpack .../33-libdpkg-perl_1.21.1ubuntu2.3_all.deb ...
+Unpacking libdpkg-perl (1.21.1ubuntu2.3) ...
+Selecting previously unselected package lto-disabled-list.
+Preparing to unpack .../34-lto-disabled-list_24_all.deb ...
+Unpacking lto-disabled-list (24) ...
+Selecting previously unselected package dpkg-dev.
+Preparing to unpack .../35-dpkg-dev_1.21.1ubuntu2.3_all.deb ...
+Unpacking dpkg-dev (1.21.1ubuntu2.3) ...
+Selecting previously unselected package build-essential.
+Preparing to unpack .../36-build-essential_12.9ubuntu3_amd64.deb ...
+Unpacking build-essential (12.9ubuntu3) ...
+Selecting previously unselected package libfakeroot:amd64.
+Preparing to unpack .../37-libfakeroot_1.28-1ubuntu1_amd64.deb ...
+Unpacking libfakeroot:amd64 (1.28-1ubuntu1) ...
+Selecting previously unselected package fakeroot.
+Preparing to unpack .../38-fakeroot_1.28-1ubuntu1_amd64.deb ...
+Unpacking fakeroot (1.28-1ubuntu1) ...
+Selecting previously unselected package fonts-dejavu-core.
+Preparing to unpack .../39-fonts-dejavu-core_2.37-2build1_all.deb ...
+Unpacking fonts-dejavu-core (2.37-2build1) ...
+Selecting previously unselected package fontconfig-config.
+Preparing to unpack .../40-fontconfig-config_2.13.1-4.2ubuntu5_all.deb ...
+Unpacking fontconfig-config (2.13.1-4.2ubuntu5) ...
+Selecting previously unselected package javascript-common.
+Preparing to unpack .../41-javascript-common_11+nmu1_all.deb ...
+Unpacking javascript-common (11+nmu1) ...
+Selecting previously unselected package libalgorithm-diff-perl.
+Preparing to unpack .../42-libalgorithm-diff-perl_1.201-1_all.deb ...
+Unpacking libalgorithm-diff-perl (1.201-1) ...
+Selecting previously unselected package libalgorithm-diff-xs-perl.
+Preparing to unpack .../43-libalgorithm-diff-xs-perl_0.04-6build3_amd64.deb ...
+Unpacking libalgorithm-diff-xs-perl (0.04-6build3) ...
+Selecting previously unselected package libalgorithm-merge-perl.
+Preparing to unpack .../44-libalgorithm-merge-perl_0.08-3_all.deb ...
+Unpacking libalgorithm-merge-perl (0.08-3) ...
+Selecting previously unselected package libfontconfig1:amd64.
+Preparing to unpack .../45-libfontconfig1_2.13.1-4.2ubuntu5_amd64.deb ...
+Unpacking libfontconfig1:amd64 (2.13.1-4.2ubuntu5) ...
+Selecting previously unselected package libjpeg-turbo8:amd64.
+Preparing to unpack .../46-libjpeg-turbo8_2.1.2-0ubuntu1_amd64.deb ...
+Unpacking libjpeg-turbo8:amd64 (2.1.2-0ubuntu1) ...
+Selecting previously unselected package libjpeg8:amd64.
+Preparing to unpack .../47-libjpeg8_8c-2ubuntu10_amd64.deb ...
+Unpacking libjpeg8:amd64 (8c-2ubuntu10) ...
+Selecting previously unselected package libdeflate0:amd64.
+Preparing to unpack .../48-libdeflate0_1.10-2_amd64.deb ...
+Unpacking libdeflate0:amd64 (1.10-2) ...
+Selecting previously unselected package libjbig0:amd64.
+Preparing to unpack .../49-libjbig0_2.1-3.1ubuntu0.22.04.1_amd64.deb ...
+Unpacking libjbig0:amd64 (2.1-3.1ubuntu0.22.04.1) ...
+Selecting previously unselected package libwebp7:amd64.
+Preparing to unpack .../50-libwebp7_1.2.2-2ubuntu0.22.04.2_amd64.deb ...
+Unpacking libwebp7:amd64 (1.2.2-2ubuntu0.22.04.2) ...
+Selecting previously unselected package libtiff5:amd64.
+Preparing to unpack .../51-libtiff5_4.3.0-6ubuntu0.10_amd64.deb ...
+Unpacking libtiff5:amd64 (4.3.0-6ubuntu0.10) ...
+Selecting previously unselected package libxpm4:amd64.
+Preparing to unpack .../52-libxpm4_1%3a3.5.12-1ubuntu0.22.04.2_amd64.deb ...
+Unpacking libxpm4:amd64 (1:3.5.12-1ubuntu0.22.04.2) ...
+Selecting previously unselected package libgd3:amd64.
+Preparing to unpack .../53-libgd3_2.3.0-2ubuntu2.3_amd64.deb ...
+Unpacking libgd3:amd64 (2.3.0-2ubuntu2.3) ...
+Selecting previously unselected package libc-devtools.
+Preparing to unpack .../54-libc-devtools_2.35-0ubuntu3.10_amd64.deb ...
+Unpacking libc-devtools (2.35-0ubuntu3.10) ...
+Selecting previously unselected package libexpat1-dev:amd64.
+Preparing to unpack .../55-libexpat1-dev_2.4.7-1ubuntu0.6_amd64.deb ...
+Unpacking libexpat1-dev:amd64 (2.4.7-1ubuntu0.6) ...
+Selecting previously unselected package libfile-fcntllock-perl.
+Preparing to unpack .../56-libfile-fcntllock-perl_0.22-3build7_amd64.deb ...
+Unpacking libfile-fcntllock-perl (0.22-3build7) ...
+Selecting previously unselected package libjs-jquery.
+Preparing to unpack .../57-libjs-jquery_3.6.0+dfsg+~3.5.13-1_all.deb ...
+Unpacking libjs-jquery (3.6.0+dfsg+~3.5.13-1) ...
+Selecting previously unselected package libjs-underscore.
+Preparing to unpack .../58-libjs-underscore_1.13.2~dfsg-2_all.deb ...
+Unpacking libjs-underscore (1.13.2~dfsg-2) ...
+Selecting previously unselected package libjs-sphinxdoc.
+Preparing to unpack .../59-libjs-sphinxdoc_4.3.2-1_all.deb ...
+Unpacking libjs-sphinxdoc (4.3.2-1) ...
+Selecting previously unselected package zlib1g-dev:amd64.
+Preparing to unpack .../60-zlib1g-dev_1%3a1.2.11.dfsg-2ubuntu9.2_amd64.deb ...
+Unpacking zlib1g-dev:amd64 (1:1.2.11.dfsg-2ubuntu9.2) ...
+Selecting previously unselected package libpython3.10-dev:amd64.
+Preparing to unpack .../61-libpython3.10-dev_3.10.12-1~22.04.10_amd64.deb ...
+Unpacking libpython3.10-dev:amd64 (3.10.12-1~22.04.10) ...
+Selecting previously unselected package libpython3-dev:amd64.
+Preparing to unpack .../62-libpython3-dev_3.10.6-1~22.04.1_amd64.deb ...
+Unpacking libpython3-dev:amd64 (3.10.6-1~22.04.1) ...
+Selecting previously unselected package manpages-dev.
+Preparing to unpack .../63-manpages-dev_5.10-1ubuntu1_all.deb ...
+Unpacking manpages-dev (5.10-1ubuntu1) ...
+Selecting previously unselected package python3.10-dev.
+Preparing to unpack .../64-python3.10-dev_3.10.12-1~22.04.10_amd64.deb ...
+Unpacking python3.10-dev (3.10.12-1~22.04.10) ...
+Selecting previously unselected package python3-dev.
+Preparing to unpack .../65-python3-dev_3.10.6-1~22.04.1_amd64.deb ...
+Unpacking python3-dev (3.10.6-1~22.04.1) ...
+Selecting previously unselected package python3-wheel.
+Preparing to unpack .../66-python3-wheel_0.37.1-2ubuntu0.22.04.1_all.deb ...
+Unpacking python3-wheel (0.37.1-2ubuntu0.22.04.1) ...
+Selecting previously unselected package python3-pip.
+Preparing to unpack .../67-python3-pip_22.0.2+dfsg-1ubuntu0.6_all.deb ...
+Unpacking python3-pip (22.0.2+dfsg-1ubuntu0.6) ...
+Setting up javascript-common (11+nmu1) ...
+Setting up gcc-11-base:amd64 (11.4.0-1ubuntu1~22.04) ...
+Setting up manpages-dev (5.10-1ubuntu1) ...
+Setting up libxau6:amd64 (1:1.0.9-1build5) ...
+Setting up libxdmcp6:amd64 (1:1.1.3-0ubuntu5) ...
+Setting up lto-disabled-list (24) ...
+Setting up libxcb1:amd64 (1.14-3ubuntu3) ...
+Setting up libfile-fcntllock-perl (0.22-3build7) ...
+Setting up libalgorithm-diff-perl (1.201-1) ...
+Setting up libdeflate0:amd64 (1.10-2) ...
+Setting up linux-libc-dev:amd64 (5.15.0-151.161) ...
+Setting up libgomp1:amd64 (12.3.0-1ubuntu1~22.04) ...
+Setting up python3-wheel (0.37.1-2ubuntu0.22.04.1) ...
+Setting up libjbig0:amd64 (2.1-3.1ubuntu0.22.04.1) ...
+Setting up libfakeroot:amd64 (1.28-1ubuntu1) ...
+Setting up libasan6:amd64 (11.4.0-1ubuntu1~22.04) ...
+Setting up fakeroot (1.28-1ubuntu1) ...
+update-alternatives: using /usr/bin/fakeroot-sysv to provide /usr/bin/fakeroot (fakeroot) in auto mode
+Setting up libtirpc-dev:amd64 (1.3.2-2ubuntu0.1) ...
+Setting up rpcsvc-proto (1.4.2-0ubuntu6) ...
+Setting up libx11-data (2:1.7.5-1ubuntu0.3) ...
+Setting up make (4.3-4.1build1) ...
+Setting up libquadmath0:amd64 (12.3.0-1ubuntu1~22.04) ...
+Setting up libmpc3:amd64 (1.2.1-2build1) ...
+Setting up libatomic1:amd64 (12.3.0-1ubuntu1~22.04) ...
+Setting up fonts-dejavu-core (2.37-2build1) ...
+Setting up python3-pip (22.0.2+dfsg-1ubuntu0.6) ...
+Setting up libjpeg-turbo8:amd64 (2.1.2-0ubuntu1) ...
+Setting up libdpkg-perl (1.21.1ubuntu2.3) ...
+Setting up libwebp7:amd64 (1.2.2-2ubuntu0.22.04.2) ...
+Setting up libubsan1:amd64 (12.3.0-1ubuntu1~22.04) ...
+Setting up libnsl-dev:amd64 (1.3.0-2build2) ...
+Setting up libcrypt-dev:amd64 (1:4.4.27-1) ...
+Setting up libx11-6:amd64 (2:1.7.5-1ubuntu0.3) ...
+Setting up libjs-jquery (3.6.0+dfsg+~3.5.13-1) ...
+Setting up libisl23:amd64 (0.24-2build1) ...
+Setting up libc-dev-bin (2.35-0ubuntu3.10) ...
+Setting up libalgorithm-diff-xs-perl (0.04-6build3) ...
+Setting up libcc1-0:amd64 (12.3.0-1ubuntu1~22.04) ...
+Setting up liblsan0:amd64 (12.3.0-1ubuntu1~22.04) ...
+Setting up libitm1:amd64 (12.3.0-1ubuntu1~22.04) ...
+Setting up libjs-underscore (1.13.2~dfsg-2) ...
+Setting up libalgorithm-merge-perl (0.08-3) ...
+Setting up libtsan0:amd64 (11.4.0-1ubuntu1~22.04) ...
+Setting up libjpeg8:amd64 (8c-2ubuntu10) ...
+Setting up cpp-11 (11.4.0-1ubuntu1~22.04) ...
+Setting up libxpm4:amd64 (1:3.5.12-1ubuntu0.22.04.2) ...
+Setting up fontconfig-config (2.13.1-4.2ubuntu5) ...
+Setting up dpkg-dev (1.21.1ubuntu2.3) ...
+Setting up libjs-sphinxdoc (4.3.2-1) ...
+Setting up libgcc-11-dev:amd64 (11.4.0-1ubuntu1~22.04) ...
+Setting up gcc-11 (11.4.0-1ubuntu1~22.04) ...
+Setting up cpp (4:11.2.0-1ubuntu1) ...
+Setting up libc6-dev:amd64 (2.35-0ubuntu3.10) ...
+Setting up libtiff5:amd64 (4.3.0-6ubuntu0.10) ...
+Setting up libfontconfig1:amd64 (2.13.1-4.2ubuntu5) ...
+Setting up gcc (4:11.2.0-1ubuntu1) ...
+Setting up libexpat1-dev:amd64 (2.4.7-1ubuntu0.6) ...
+Setting up libgd3:amd64 (2.3.0-2ubuntu2.3) ...
+Setting up libstdc++-11-dev:amd64 (11.4.0-1ubuntu1~22.04) ...
+Setting up zlib1g-dev:amd64 (1:1.2.11.dfsg-2ubuntu9.2) ...
+Setting up libc-devtools (2.35-0ubuntu3.10) ...
+Setting up g++-11 (11.4.0-1ubuntu1~22.04) ...
+Setting up libpython3.10-dev:amd64 (3.10.12-1~22.04.10) ...
+Setting up python3.10-dev (3.10.12-1~22.04.10) ...
+Setting up g++ (4:11.2.0-1ubuntu1) ...
+update-alternatives: using /usr/bin/g++ to provide /usr/bin/c++ (c++) in auto mode
+Setting up build-essential (12.9ubuntu3) ...
+Setting up libpython3-dev:amd64 (3.10.6-1~22.04.1) ...
+Setting up python3-dev (3.10.6-1~22.04.1) ...
+Processing triggers for man-db (2.10.2-1) ...
+Processing triggers for libc-bin (2.35-0ubuntu3.10) ...
+Scanning processes...
+Scanning linux images...
+
+Running kernel seems to be up-to-date.
+
+No services need to be restarted.
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries
+ on this host.
+vagrant@servidorUbuntu:~$ pip3 install jupyter
+Defaulting to user installation because normal site-packages is not writeable
+Collecting jupyter
+  Downloading jupyter-1.1.1-py2.py3-none-any.whl (2.7 kB)
+Collecting jupyterlab
+  Downloading jupyterlab-4.4.5-py3-none-any.whl (12.3 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━ 12.3/12.3 MB 2.3 MB/s eta 0:00:00
+Collecting ipykernel
+  Downloading ipykernel-6.30.1-py3-none-any.whl (117 kB)
+     ━━━━━━━━━━━━━━━━━━━━ 117.5/117.5 KB 1.3 MB/s eta 0:00:00
+Collecting ipywidgets
+  Downloading ipywidgets-8.1.7-py3-none-any.whl (139 kB)
+     ━━━━━━━━━━━━━━━━━━━━ 139.8/139.8 KB 2.5 MB/s eta 0:00:00
+Collecting notebook
+  Downloading notebook-7.4.5-py3-none-any.whl (14.3 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━ 14.3/14.3 MB 1.7 MB/s eta 0:00:00
+Collecting jupyter-console
+  Downloading jupyter_console-6.6.3-py3-none-any.whl (24 kB)
+Collecting nbconvert
+  Downloading nbconvert-7.16.6-py3-none-any.whl (258 kB)
+     ━━━━━━━━━━━━━━━━━━━━ 258.5/258.5 KB 2.9 MB/s eta 0:00:00
+Collecting comm>=0.1.1
+  Downloading comm-0.2.3-py3-none-any.whl (7.3 kB)
+Collecting traitlets>=5.4.0
+  Downloading traitlets-5.14.3-py3-none-any.whl (85 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━ 85.4/85.4 KB 1.7 MB/s eta 0:00:00
+Collecting matplotlib-inline>=0.1
+  Downloading matplotlib_inline-0.1.7-py3-none-any.whl (9.9 kB)
+Collecting ipython>=7.23.1
+  Downloading ipython-8.37.0-py3-none-any.whl (831 kB)
+     ━━━━━━━━━━━━━━━━━━━━ 831.9/831.9 KB 3.1 MB/s eta 0:00:00
+Collecting pyzmq>=25
+  Downloading pyzmq-27.0.1-cp310-cp310-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl (853 kB)
+     ━━━━━━━━━━━━━━━━━━━━ 853.8/853.8 KB 3.2 MB/s eta 0:00:00
+Collecting jupyter-core!=5.0.*,>=4.12
+  Downloading jupyter_core-5.8.1-py3-none-any.whl (28 kB)
+Collecting psutil>=5.7
+  Downloading psutil-7.0.0-cp36-abi3-manylinux_2_12_x86_64.manylinux2010_x86_64.manylinux_2_17_x86_64.manylinux2014_x86_64.whl (277 kB)
+     ━━━━━━━━━━━━━━━━━━━━ 278.0/278.0 KB 4.0 MB/s eta 0:00:00
+Collecting jupyter-client>=8.0.0
+  Downloading jupyter_client-8.6.3-py3-none-any.whl (106 kB)
+     ━━━━━━━━━━━━━━━━━━━━ 106.1/106.1 KB 3.9 MB/s eta 0:00:00
+Collecting packaging>=22
+  Downloading packaging-25.0-py3-none-any.whl (66 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━ 66.5/66.5 KB 2.8 MB/s eta 0:00:00
+Collecting tornado>=6.2
+  Downloading tornado-6.5.2-cp39-abi3-manylinux_2_5_x86_64.manylinux1_x86_64.manylinux_2_17_x86_64.manylinux2014_x86_64.whl (443 kB)
+     ━━━━━━━━━━━━━━━━━━━━ 443.9/443.9 KB 2.9 MB/s eta 0:00:00
+Collecting debugpy>=1.6.5
+  Downloading debugpy-1.8.16-cp310-cp310-manylinux_2_5_x86_64.manylinux1_x86_64.manylinux_2_17_x86_64.manylinux2014_x86_64.whl (3.6 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━ 3.6/3.6 MB 3.5 MB/s eta 0:00:00
+Collecting nest-asyncio>=1.4
+  Downloading nest_asyncio-1.6.0-py3-none-any.whl (5.2 kB)
+Collecting jupyterlab_widgets~=3.0.15
+  Downloading jupyterlab_widgets-3.0.15-py3-none-any.whl (216 kB)
+     ━━━━━━━━━━━━━━━━━━━━ 216.6/216.6 KB 3.1 MB/s eta 0:00:00
+Collecting widgetsnbextension~=4.0.14
+  Downloading widgetsnbextension-4.0.14-py3-none-any.whl (2.2 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━ 2.2/2.2 MB 4.1 MB/s eta 0:00:00
+Collecting pygments
+  Downloading pygments-2.19.2-py3-none-any.whl (1.2 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━ 1.2/1.2 MB 3.4 MB/s eta 0:00:00
+Collecting prompt-toolkit>=3.0.30
+  Downloading prompt_toolkit-3.0.51-py3-none-any.whl (387 kB)
+     ━━━━━━━━━━━━━━━━━━━━ 387.8/387.8 KB 3.7 MB/s eta 0:00:00
+Collecting jupyterlab-server<3,>=2.27.1
+  Downloading jupyterlab_server-2.27.3-py3-none-any.whl (59 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━ 59.7/59.7 KB 1.9 MB/s eta 0:00:00
+Collecting jupyter-lsp>=2.0.0
+  Downloading jupyter_lsp-2.2.6-py3-none-any.whl (69 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━ 69.4/69.4 KB 3.9 MB/s eta 0:00:00
+Collecting async-lru>=1.0.0
+  Downloading async_lru-2.0.5-py3-none-any.whl (6.1 kB)
+Collecting tomli>=1.2.2
+  Downloading tomli-2.2.1-py3-none-any.whl (14 kB)
+Collecting notebook-shim>=0.2
+  Downloading notebook_shim-0.2.4-py3-none-any.whl (13 kB)
+Requirement already satisfied: setuptools>=41.1.0 in /usr/lib/python3/dist-packages (from jupyterlab->jupyter) (59.6.0)
+Collecting jupyter-server<3,>=2.4.0
+  Downloading jupyter_server-2.16.0-py3-none-any.whl (386 kB)
+     ━━━━━━━━━━━━━━━━━━━━ 386.9/386.9 KB 4.4 MB/s eta 0:00:00
+Collecting httpx>=0.25.0
+  Downloading httpx-0.28.1-py3-none-any.whl (73 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━ 73.5/73.5 KB 4.1 MB/s eta 0:00:00
+Requirement already satisfied: jinja2>=3.0.3 in /usr/lib/python3/dist-packages (from jupyterlab->jupyter) (3.0.3)
+Requirement already satisfied: markupsafe>=2.0 in /usr/lib/python3/dist-packages (from nbconvert->jupyter) (2.0.1)
+Collecting mistune<4,>=2.0.3
+  Downloading mistune-3.1.3-py3-none-any.whl (53 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━ 53.4/53.4 KB 8.3 MB/s eta 0:00:00
+Collecting defusedxml
+  Downloading defusedxml-0.7.1-py2.py3-none-any.whl (25 kB)
+Collecting bleach[css]!=5.0.0
+  Downloading bleach-6.2.0-py3-none-any.whl (163 kB)
+     ━━━━━━━━━━━━━━━━━━━━ 163.4/163.4 KB 4.1 MB/s eta 0:00:00
+Collecting nbformat>=5.7
+  Downloading nbformat-5.10.4-py3-none-any.whl (78 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━ 78.5/78.5 KB 3.4 MB/s eta 0:00:00
+Collecting beautifulsoup4
+  Downloading beautifulsoup4-4.13.4-py3-none-any.whl (187 kB)
+     ━━━━━━━━━━━━━━━━━━━━ 187.3/187.3 KB 3.0 MB/s eta 0:00:00
+Collecting pandocfilters>=1.4.1
+  Downloading pandocfilters-1.5.1-py2.py3-none-any.whl (8.7 kB)
+Collecting nbclient>=0.5.0
+  Downloading nbclient-0.10.2-py3-none-any.whl (25 kB)
+Collecting jupyterlab-pygments
+  Downloading jupyterlab_pygments-0.3.0-py3-none-any.whl (15 kB)
+Collecting typing_extensions>=4.0.0
+  Downloading typing_extensions-4.14.1-py3-none-any.whl (43 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━ 43.9/43.9 KB 2.3 MB/s eta 0:00:00
+Collecting webencodings
+  Downloading webencodings-0.5.1-py2.py3-none-any.whl (11 kB)
+Collecting tinycss2<1.5,>=1.1.0
+  Downloading tinycss2-1.4.0-py3-none-any.whl (26 kB)
+Requirement already satisfied: idna in /usr/lib/python3/dist-packages (from httpx>=0.25.0->jupyterlab->jupyter) (3.3)
+Collecting httpcore==1.*
+  Downloading httpcore-1.0.9-py3-none-any.whl (78 kB)
+     ━━━━━━━━━━━━━━━━━━━━ 78.8/78.8 KB 615.4 kB/s eta 0:00:00
+Collecting anyio
+  Downloading anyio-4.10.0-py3-none-any.whl (107 kB)
+     ━━━━━━━━━━━━━━━━━━ 107.2/107.2 KB 861.0 kB/s eta 0:00:00
+Requirement already satisfied: certifi in /usr/lib/python3/dist-packages (from httpx>=0.25.0->jupyterlab->jupyter) (2020.6.20)
+Collecting h11>=0.16
+  Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+Collecting jedi>=0.16
+  Downloading jedi-0.19.2-py2.py3-none-any.whl (1.6 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━ 1.6/1.6 MB 1.2 MB/s eta 0:00:00
+Requirement already satisfied: pexpect>4.3 in /usr/lib/python3/dist-packages (from ipython>=7.23.1->ipykernel->jupyter) (4.8.0)
+Collecting decorator
+  Downloading decorator-5.2.1-py3-none-any.whl (9.2 kB)
+Collecting exceptiongroup
+  Downloading exceptiongroup-1.3.0-py3-none-any.whl (16 kB)
+Collecting stack_data
+  Downloading stack_data-0.6.3-py3-none-any.whl (24 kB)
+Collecting python-dateutil>=2.8.2
+  Downloading python_dateutil-2.9.0.post0-py2.py3-none-any.whl (229 kB)
+     ━━━━━━━━━━━━━━━━━━━━ 229.9/229.9 KB 1.2 MB/s eta 0:00:00
+Collecting platformdirs>=2.5
+  Downloading platformdirs-4.3.8-py3-none-any.whl (18 kB)
+Collecting jupyter-events>=0.11.0
+  Downloading jupyter_events-0.12.0-py3-none-any.whl (19 kB)
+Collecting argon2-cffi>=21.1
+  Downloading argon2_cffi-25.1.0-py3-none-any.whl (14 kB)
+Collecting terminado>=0.8.3
+  Downloading terminado-0.18.1-py3-none-any.whl (14 kB)
+Collecting websocket-client>=1.7
+  Downloading websocket_client-1.8.0-py3-none-any.whl (58 kB)
+     ━━━━━━━━━━━━━━━━━━━━ 58.8/58.8 KB 328.2 kB/s eta 0:00:00
+Collecting prometheus-client>=0.9
+  Downloading prometheus_client-0.22.1-py3-none-any.whl (58 kB)
+     ━━━━━━━━━━━━━━━━━━━━ 58.7/58.7 KB 297.3 kB/s eta 0:00:00
+Collecting jupyter-server-terminals>=0.4.4
+  Downloading jupyter_server_terminals-0.5.3-py3-none-any.whl (13 kB)
+Collecting send2trash>=1.8.2
+  Downloading Send2Trash-1.8.3-py3-none-any.whl (18 kB)
+Collecting overrides>=5.0
+  Downloading overrides-7.7.0-py3-none-any.whl (17 kB)
+Collecting requests>=2.31
+  Downloading requests-2.32.4-py3-none-any.whl (64 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━ 64.8/64.8 KB 1.9 MB/s eta 0:00:00
+Collecting babel>=2.10
+  Downloading babel-2.17.0-py3-none-any.whl (10.2 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━ 10.2/10.2 MB 3.0 MB/s eta 0:00:00
+Collecting json5>=0.9.0
+  Downloading json5-0.12.1-py3-none-any.whl (36 kB)
+Collecting jsonschema>=4.18.0
+  Downloading jsonschema-4.25.0-py3-none-any.whl (89 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━ 89.2/89.2 KB 1.7 MB/s eta 0:00:00
+Collecting fastjsonschema>=2.15
+  Downloading fastjsonschema-2.21.2-py3-none-any.whl (24 kB)
+Collecting wcwidth
+  Downloading wcwidth-0.2.13-py2.py3-none-any.whl (34 kB)
+Collecting soupsieve>1.2
+  Downloading soupsieve-2.7-py3-none-any.whl (36 kB)
+Collecting sniffio>=1.1
+  Downloading sniffio-1.3.1-py3-none-any.whl (10 kB)
+Collecting argon2-cffi-bindings
+  Downloading argon2_cffi_bindings-25.1.0-cp39-abi3-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl (87 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━ 87.1/87.1 KB 4.2 MB/s eta 0:00:00
+Collecting parso<0.9.0,>=0.8.4
+  Downloading parso-0.8.4-py2.py3-none-any.whl (103 kB)
+     ━━━━━━━━━━━━━━━━━━━━ 103.7/103.7 KB 5.5 MB/s eta 0:00:00
+Collecting referencing>=0.28.4
+  Downloading referencing-0.36.2-py3-none-any.whl (26 kB)
+Collecting jsonschema-specifications>=2023.03.6
+  Downloading jsonschema_specifications-2025.4.1-py3-none-any.whl (18 kB)
+Collecting attrs>=22.2.0
+  Downloading attrs-25.3.0-py3-none-any.whl (63 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━ 63.8/63.8 KB 6.1 MB/s eta 0:00:00
+Collecting rpds-py>=0.7.1
+  Downloading rpds_py-0.27.0-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (383 kB)
+     ━━━━━━━━━━━━━━━━━━━━ 383.7/383.7 KB 1.2 MB/s eta 0:00:00
+Collecting rfc3339-validator
+  Downloading rfc3339_validator-0.1.4-py2.py3-none-any.whl (3.5 kB)
+Requirement already satisfied: pyyaml>=5.3 in /usr/lib/python3/dist-packages (from jupyter-events>=0.11.0->jupyter-server<3,>=2.4.0->jupyterlab->jupyter) (5.4.1)
+Collecting rfc3986-validator>=0.1.1
+  Downloading rfc3986_validator-0.1.1-py2.py3-none-any.whl (4.2 kB)
+Collecting python-json-logger>=2.0.4
+  Downloading python_json_logger-3.3.0-py3-none-any.whl (15 kB)
+Requirement already satisfied: six>=1.5 in /usr/lib/python3/dist-packages (from python-dateutil>=2.8.2->jupyter-client>=8.0.0->ipykernel->jupyter) (1.16.0)
+Collecting charset_normalizer<4,>=2
+  Downloading charset_normalizer-3.4.3-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (152 kB)
+     ━━━━━━━━━━━━━━━━━━━━ 152.4/152.4 KB 5.1 MB/s eta 0:00:00
+Requirement already satisfied: urllib3<3,>=1.21.1 in /usr/lib/python3/dist-packages (from requests>=2.31->jupyterlab-server<3,>=2.27.1->jupyterlab->jupyter) (1.26.5)
+Requirement already satisfied: ptyprocess in /usr/lib/python3/dist-packages (from terminado>=0.8.3->jupyter-server<3,>=2.4.0->jupyterlab->jupyter) (0.7.0)
+Collecting executing>=1.2.0
+  Downloading executing-2.2.0-py2.py3-none-any.whl (26 kB)
+Collecting pure-eval
+  Downloading pure_eval-0.2.3-py3-none-any.whl (11 kB)
+Collecting asttokens>=2.1.0
+  Downloading asttokens-3.0.0-py3-none-any.whl (26 kB)
+Requirement already satisfied: jsonpointer>1.13 in /usr/lib/python3/dist-packages (from jsonschema>=4.18.0->jupyterlab-server<3,>=2.27.1->jupyterlab->jupyter) (2.0)
+Collecting fqdn
+  Downloading fqdn-1.5.1-py3-none-any.whl (9.1 kB)
+Collecting rfc3987-syntax>=1.1.0
+  Downloading rfc3987_syntax-1.1.0-py3-none-any.whl (8.0 kB)
+Collecting isoduration
+  Downloading isoduration-20.11.0-py3-none-any.whl (11 kB)
+Collecting uri-template
+  Downloading uri_template-1.3.0-py3-none-any.whl (11 kB)
+Collecting webcolors>=24.6.0
+  Downloading webcolors-24.11.1-py3-none-any.whl (14 kB)
+Collecting cffi>=1.0.1
+  Downloading cffi-1.17.1-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (446 kB)
+     ━━━━━━━━━━━━━━━━━━━━ 446.2/446.2 KB 2.7 MB/s eta 0:00:00
+Collecting pycparser
+  Downloading pycparser-2.22-py3-none-any.whl (117 kB)
+     ━━━━━━━━━━━━━━━━━━━━ 117.6/117.6 KB 2.5 MB/s eta 0:00:00
+Collecting lark>=1.2.2
+  Downloading lark-1.2.2-py3-none-any.whl (111 kB)
+     ━━━━━━━━━━━━━━━━━━━━ 111.0/111.0 KB 2.2 MB/s eta 0:00:00
+Collecting arrow>=0.15.0
+  Downloading arrow-1.3.0-py3-none-any.whl (66 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━ 66.4/66.4 KB 2.5 MB/s eta 0:00:00
+Collecting types-python-dateutil>=2.8.10
+  Downloading types_python_dateutil-2.9.0.20250809-py3-none-any.whl (17 kB)
+Installing collected packages: webencodings, wcwidth, pure-eval, fastjsonschema, widgetsnbextension, websocket-client, webcolors, uri-template, typing_extensions, types-python-dateutil, traitlets, tornado, tomli, tinycss2, soupsieve, sniffio, send2trash, rpds-py, rfc3986-validator, rfc3339-validator, pyzmq, python-json-logger, python-dateutil, pygments, pycparser, psutil, prompt-toolkit, prometheus-client, platformdirs, parso, pandocfilters, packaging, overrides, nest-asyncio, lark, jupyterlab_widgets, jupyterlab-pygments, json5, h11, fqdn, executing, defusedxml, decorator, debugpy, comm, charset_normalizer, bleach, babel, attrs, asttokens, terminado, stack_data, rfc3987-syntax, requests, referencing, mistune, matplotlib-inline, jupyter-core, jedi, httpcore, exceptiongroup, cffi, beautifulsoup4, async-lru, arrow, jupyter-server-terminals, jupyter-client, jsonschema-specifications, isoduration, ipython, argon2-cffi-bindings, anyio, jsonschema, ipywidgets, ipykernel, httpx, argon2-cffi, nbformat, jupyter-console, nbclient, jupyter-events, nbconvert, jupyter-server, notebook-shim, jupyterlab-server, jupyter-lsp, jupyterlab, notebook, jupyter
+  WARNING: The script wsdump is installed in '/home/vagrant/.local/bin' which is not on PATH.
+  Consider adding this directory to PATH or, if you prefer to suppress this warning, use --no-warn-script-location.
+  WARNING: The script send2trash is installed in '/home/vagrant/.local/bin' which is not on PATH.
+  Consider adding this directory to PATH or, if you prefer to suppress this warning, use --no-warn-script-location.
+  WARNING: The script pygmentize is installed in '/home/vagrant/.local/bin' which is not on PATH.
+  Consider adding this directory to PATH or, if you prefer to suppress this warning, use --no-warn-script-location.
+  WARNING: The script pyjson5 is installed in '/home/vagrant/.local/bin' which is not on PATH.
+  Consider adding this directory to PATH or, if you prefer to suppress this warning, use --no-warn-script-location.
+  WARNING: The scripts debugpy and debugpy-adapter are installed in '/home/vagrant/.local/bin' which is not on PATH.
+  Consider adding this directory to PATH or, if you prefer to suppress this warning, use --no-warn-script-location.
+  WARNING: The script normalizer is installed in '/home/vagrant/.local/bin' which is not on PATH.
+  Consider adding this directory to PATH or, if you prefer to suppress this warning, use --no-warn-script-location.
+  WARNING: The script pybabel is installed in '/home/vagrant/.local/bin' which is not on PATH.
+  Consider adding this directory to PATH or, if you prefer to suppress this warning, use --no-warn-script-location.
+  WARNING: The scripts jupyter, jupyter-migrate and jupyter-troubleshoot are installed in '/home/vagrant/.local/bin' which is not on PATH.
+  Consider adding this directory to PATH or, if you prefer to suppress this warning, use --no-warn-script-location.
+  WARNING: The scripts jupyter-kernel, jupyter-kernelspec and jupyter-run are installed in '/home/vagrant/.local/bin' which is not on PATH.
+  Consider adding this directory to PATH or, if you prefer to suppress this warning, use --no-warn-script-location.
+  WARNING: The scripts ipython and ipython3 are installed in '/home/vagrant/.local/bin' which is not on PATH.
+  Consider adding this directory to PATH or, if you prefer to suppress this warning, use --no-warn-script-location.
+  WARNING: The script jsonschema is installed in '/home/vagrant/.local/bin' which is not on PATH.
+  Consider adding this directory to PATH or, if you prefer to suppress this warning, use --no-warn-script-location.
+  WARNING: The script httpx is installed in '/home/vagrant/.local/bin' which is not on PATH.
+  Consider adding this directory to PATH or, if you prefer to suppress this warning, use --no-warn-script-location.
+  WARNING: The script jupyter-trust is installed in '/home/vagrant/.local/bin' which is not on PATH.
+  Consider adding this directory to PATH or, if you prefer to suppress this warning, use --no-warn-script-location.
+  WARNING: The script jupyter-console is installed in '/home/vagrant/.local/bin' which is not on PATH.
+  Consider adding this directory to PATH or, if you prefer to suppress this warning, use --no-warn-script-location.
+  WARNING: The script jupyter-execute is installed in '/home/vagrant/.local/bin' which is not on PATH.
+  Consider adding this directory to PATH or, if you prefer to suppress this warning, use --no-warn-script-location.
+  WARNING: The script jupyter-events is installed in '/home/vagrant/.local/bin' which is not on PATH.
+  Consider adding this directory to PATH or, if you prefer to suppress this warning, use --no-warn-script-location.
+  WARNING: The scripts jupyter-dejavu and jupyter-nbconvert are installed in '/home/vagrant/.local/bin' which is not on PATH.
+  Consider adding this directory to PATH or, if you prefer to suppress this warning, use --no-warn-script-location.
+  WARNING: The script jupyter-server is installed in '/home/vagrant/.local/bin' which is not on PATH.
+  Consider adding this directory to PATH or, if you prefer to suppress this warning, use --no-warn-script-location.
+  WARNING: The scripts jlpm, jupyter-lab, jupyter-labextension and jupyter-labhub are installed in '/home/vagrant/.local/bin' which is not on PATH.
+  Consider adding this directory to PATH or, if you prefer to suppress this warning, use --no-warn-script-location.
+  WARNING: The script jupyter-notebook is installed in '/home/vagrant/.local/bin' which is not on PATH.
+  Consider adding this directory to PATH or, if you prefer to suppress this warning, use --no-warn-script-location.
+Successfully installed anyio-4.10.0 argon2-cffi-25.1.0 argon2-cffi-bindings-25.1.0 arrow-1.3.0 asttokens-3.0.0 async-lru-2.0.5 attrs-25.3.0 babel-2.17.0 beautifulsoup4-4.13.4 bleach-6.2.0 cffi-1.17.1 charset_normalizer-3.4.3 comm-0.2.3 debugpy-1.8.16 decorator-5.2.1 defusedxml-0.7.1 exceptiongroup-1.3.0 executing-2.2.0 fastjsonschema-2.21.2 fqdn-1.5.1 h11-0.16.0 httpcore-1.0.9 httpx-0.28.1 ipykernel-6.30.1 ipython-8.37.0 ipywidgets-8.1.7 isoduration-20.11.0 jedi-0.19.2 json5-0.12.1 jsonschema-4.25.0 jsonschema-specifications-2025.4.1 jupyter-1.1.1 jupyter-client-8.6.3 jupyter-console-6.6.3 jupyter-core-5.8.1 jupyter-events-0.12.0 jupyter-lsp-2.2.6 jupyter-server-2.16.0 jupyter-server-terminals-0.5.3 jupyterlab-4.4.5 jupyterlab-pygments-0.3.0 jupyterlab-server-2.27.3 jupyterlab_widgets-3.0.15 lark-1.2.2 matplotlib-inline-0.1.7 mistune-3.1.3 nbclient-0.10.2 nbconvert-7.16.6 nbformat-5.10.4 nest-asyncio-1.6.0 notebook-7.4.5 notebook-shim-0.2.4 overrides-7.7.0 packaging-25.0 pandocfilters-1.5.1 parso-0.8.4 platformdirs-4.3.8 prometheus-client-0.22.1 prompt-toolkit-3.0.51 psutil-7.0.0 pure-eval-0.2.3 pycparser-2.22 pygments-2.19.2 python-dateutil-2.9.0.post0 python-json-logger-3.3.0 pyzmq-27.0.1 referencing-0.36.2 requests-2.32.4 rfc3339-validator-0.1.4 rfc3986-validator-0.1.1 rfc3987-syntax-1.1.0 rpds-py-0.27.0 send2trash-1.8.3 sniffio-1.3.1 soupsieve-2.7 stack_data-0.6.3 terminado-0.18.1 tinycss2-1.4.0 tomli-2.2.1 tornado-6.5.2 traitlets-5.14.3 types-python-dateutil-2.9.0.20250809 typing_extensions-4.14.1 uri-template-1.3.0 wcwidth-0.2.13 webcolors-24.11.1 webencodings-0.5.1 websocket-client-1.8.0 widgetsnbextension-4.0.14
+vagrant@servidorUbuntu:~$ export PATH="$HOME/.local/bin:$PATH"
+vagrant@servidorUbuntu:~$ exit
+logout
+PS E:\prueba>

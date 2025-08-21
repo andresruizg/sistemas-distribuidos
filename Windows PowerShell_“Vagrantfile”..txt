@@ -1,0 +1,218 @@
+Windows PowerShell
+Copyright (C) Microsoft Corporation. Todos los derechos reservados.
+
+Instale la versión más reciente de PowerShell para obtener nuevas características y mejoras. https://aka.ms/PSWindows
+
+PS C:\Users\Andresruiz> E:\
+E:\ : El término 'E:\' no se reconoce como nombre de un
+cmdlet, función, archivo de script o programa ejecutable.
+Compruebe si escribió correctamente el nombre o, si
+incluyó una ruta de acceso, compruebe que dicha ruta es
+correcta e inténtelo de nuevo.
+En línea: 1 Carácter: 1
++ E:\
++ ~~~
+    + CategoryInfo          : ObjectNotFound: (E:\:String)
+    [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+
+PS C:\Users\Andresruiz> cd E:\
+PS E:\> mkdir prueba
+
+
+    Directorio: E:\
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----      12/08/2025  3:11 p. m.                prueba
+
+
+PS E:\> cd prueba
+PS E:\prueba> vagrant init
+A `Vagrantfile` has been placed in this directory. You are now
+ready to `vagrant up` your first virtual environment! Please read
+the comments in the Vagrantfile as well as documentation on
+`vagrantup.com` for more information on using Vagrant.
+PS E:\prueba> vagrant up
+Bringing machine 'clienteUbuntu' up with 'virtualbox' provider...
+Bringing machine 'servidorUbuntu' up with 'virtualbox' provider...
+==> clienteUbuntu: Box 'bento/ubuntu-22.04' could not be found. Attempting to find and install...
+    clienteUbuntu: Box Provider: virtualbox
+    clienteUbuntu: Box Version: >= 0
+==> clienteUbuntu: Loading metadata for box 'bento/ubuntu-22.04'
+    clienteUbuntu: URL: https://vagrantcloud.com/api/v2/vagrant/bento/ubuntu-22.04
+==> clienteUbuntu: Adding box 'bento/ubuntu-22.04' (v202508.03.0) for provider: virtualbox (amd64)
+    clienteUbuntu: Downloading: https://vagrantcloud.com/bento/boxes/ubuntu-22.04/versions/202508.03.0/providers/virtualbox/amd64/vagrant.box
+Progress: 3% (Rate: 5481k/s, Estimated time remaining: 0:03:Progress: 7% (Rate: 4648k/s, Estimated time remaining: 0:03:Progress: 7% (Rate: 4870k/s, Estimated time remaining: 0:02:Progress: 14% (Rate: 5232k/s, Estimated time remaining: 0:02Progress: 15% (Rate: 5223k/s, Estimated time remaining: 0:02Progress: 17% (Rate: 5046k/s, Estimated time remaining: 0:02Progress: 17% (Rate: 5028k/s, Estimated time remaining: 0:02Progress: 18% (Rate: 3612k/s, Estimated time remaining: 0:02Progress: 19% (Rate: 2981k/s, Estimated time remaining: 0:02Progress: 21% (Rate: 3741k/s, Estimated time remaining: 0:02Progress: 31% (Rate: 4674k/s, Estimated time remaining: 0:02Progress: 33% (Rate: 4672k/s, Estimated time remaining: 0:02Progress: 34% (Rate: 3874k/s, Estimated time remaining: 0:02Progress: 35% (Rate: 3731k/s, Estimated time remaining: 0:02Progress: 37% (Rate: 2825k/s, Estimated time remaining: 0:02Progress: 39% (Rate: 3920k/s, Estimated time remaining: 0:01Progress: 40% (Rate: 4249k/s, Estimated time remaining: 0:01Progress: 42% (Rate: 3763k/s, Estimated time remaining: 0:01Progress: 44% (Rate: 4694k/s, Estimated time remaining: 0:01Progress: 52% (Rate: 5798k/s, Estimated time remaining: 0:01Progress: 66% (Rate: 5048k/s, Estimated time remaining: 0:01Progress: 72% (Rate: 5063k/s, Estimated time remaining: 0:00Progress: 80% (Rate: 4704k/s, Estimated time remaining: 0:00Progress: 91% (Rate: 4896k/s, Estimated time remaining: 0:00Progress: 100% (Rate: 5062k/s, Estimated time remaining: --:    clienteUbuntu:
+==> clienteUbuntu: Successfully added box 'bento/ubuntu-22.04' (v202508.03.0) for 'virtualbox (amd64)'!
+==> clienteUbuntu: Importing base box 'bento/ubuntu-22.04'...
+==> clienteUbuntu: Matching MAC address for NAT networking...
+==> clienteUbuntu: Checking if box 'bento/ubuntu-22.04' version '202508.03.0' is up to date...
+==> clienteUbuntu: Setting the name of the VM: prueba_clienteUbuntu_1755031099358_99196
+Vagrant is currently configured to create VirtualBox synced folders with
+the `SharedFoldersEnableSymlinksCreate` option enabled. If the Vagrant
+guest is not trusted, you may want to disable this option. For more
+information on this option, please refer to the VirtualBox manual:
+
+  https://www.virtualbox.org/manual/ch04.html#sharedfolders
+
+This option can be disabled globally with an environment variable:
+
+  VAGRANT_DISABLE_VBOXSYMLINKCREATE=1
+
+or on a per folder basis within the Vagrantfile:
+
+  config.vm.synced_folder '/host/path', '/guest/path', SharedFoldersEnableSymlinksCreate: false
+==> clienteUbuntu: Clearing any previously set network interfaces...
+==> clienteUbuntu: Preparing network interfaces based on configuration...
+    clienteUbuntu: Adapter 1: nat
+    clienteUbuntu: Adapter 2: hostonly
+==> clienteUbuntu: Forwarding ports...
+    clienteUbuntu: 22 (guest) => 2222 (host) (adapter 1)
+==> clienteUbuntu: Booting VM...
+==> clienteUbuntu: Waiting for machine to boot. This may take a few minutes...
+    clienteUbuntu: SSH address: 127.0.0.1:2222
+    clienteUbuntu: SSH username: vagrant
+    clienteUbuntu: SSH auth method: private key
+    clienteUbuntu: Warning: Connection reset. Retrying...
+    clienteUbuntu: Warning: Connection aborted. Retrying...
+    clienteUbuntu:
+    clienteUbuntu: Vagrant insecure key detected. Vagrant will automatically replace
+    clienteUbuntu: this with a newly generated keypair for better security.
+    clienteUbuntu:
+    clienteUbuntu: Inserting generated public key within guest...
+    clienteUbuntu: Removing insecure key from the guest if it's present...
+    clienteUbuntu: Key inserted! Disconnecting and reconnecting using new SSH key...
+==> clienteUbuntu: Machine booted and ready!
+==> clienteUbuntu: Checking for guest additions in VM...
+==> clienteUbuntu: Setting hostname...
+==> clienteUbuntu: Configuring and enabling network interfaces...
+==> clienteUbuntu: Mounting shared folders...
+    clienteUbuntu: E:/prueba => /vagrant
+==> servidorUbuntu: Box 'bento/ubuntu-22.04' could not be found. Attempting to find and install...
+    servidorUbuntu: Box Provider: virtualbox
+    servidorUbuntu: Box Version: >= 0
+==> servidorUbuntu: Loading metadata for box 'bento/ubuntu-22.04'
+    servidorUbuntu: URL: https://vagrantcloud.com/api/v2/vagrant/bento/ubuntu-22.04
+==> servidorUbuntu: Adding box 'bento/ubuntu-22.04' (v202508.03.0) for provider: virtualbox (amd64)
+==> servidorUbuntu: Importing base box 'bento/ubuntu-22.04'...
+==> servidorUbuntu: Matching MAC address for NAT networking...
+==> servidorUbuntu: Checking if box 'bento/ubuntu-22.04' version '202508.03.0' is up to date...
+==> servidorUbuntu: Setting the name of the VM: prueba_servidorUbuntu_1755031187684_41227
+==> servidorUbuntu: Fixed port collision for 22 => 2222. Now on port 2200.
+==> servidorUbuntu: Clearing any previously set network interfaces...
+==> servidorUbuntu: Preparing network interfaces based on configuration...
+    servidorUbuntu: Adapter 1: nat
+    servidorUbuntu: Adapter 2: hostonly
+==> servidorUbuntu: Forwarding ports...
+    servidorUbuntu: 22 (guest) => 2200 (host) (adapter 1)
+==> servidorUbuntu: Booting VM...
+==> servidorUbuntu: Waiting for machine to boot. This may take a few minutes...
+    servidorUbuntu: SSH address: 127.0.0.1:2200
+    servidorUbuntu: SSH username: vagrant
+    servidorUbuntu: SSH auth method: private key
+    servidorUbuntu: Warning: Connection reset. Retrying...
+    servidorUbuntu: Warning: Connection aborted. Retrying...
+    servidorUbuntu:
+    servidorUbuntu: Vagrant insecure key detected. Vagrant will automatically replace
+    servidorUbuntu: this with a newly generated keypair for better security.
+    servidorUbuntu:
+    servidorUbuntu: Inserting generated public key within guest...
+    servidorUbuntu: Removing insecure key from the guest if it's present...
+    servidorUbuntu: Key inserted! Disconnecting and reconnecting using new SSH key...
+==> servidorUbuntu: Machine booted and ready!
+==> servidorUbuntu: Checking for guest additions in VM...
+==> servidorUbuntu: Setting hostname...
+==> servidorUbuntu: Configuring and enabling network interfaces...
+==> servidorUbuntu: Mounting shared folders...
+    servidorUbuntu: E:/prueba => /vagrant
+PS E:\prueba> vagrant status
+Current machine states:
+
+clienteUbuntu             running (virtualbox)
+servidorUbuntu            running (virtualbox)
+
+This environment represents multiple VMs. The VMs are all listed
+above with their current state. For more information about a specific
+VM, run `vagrant status NAME`.
+PS E:\prueba> vagrant ssh servidorUbuntu
+Welcome to Ubuntu 22.04.5 LTS (GNU/Linux 5.15.0-144-generic x86_64)
+
+ * Documentation:  https://help.ubuntu.com
+ * Management:     https://landscape.canonical.com
+ * Support:        https://ubuntu.com/pro
+
+ System information as of Tue Aug 12 08:43:29 PM UTC 2025
+
+  System load:           0.1
+  Usage of /:            15.2% of 30.34GB
+  Memory usage:          7%
+  Swap usage:            0%
+  Processes:             156
+  Users logged in:       0
+  IPv4 address for eth0: 10.0.2.15
+  IPv6 address for eth0: fd17:625c:f037:2:a00:27ff:fe7d:1a4a
+
+
+This system is built by the Bento project by Chef Software
+More information can be found at https://github.com/chef/bento
+
+Use of this system is acceptance of the OS vendor EULA and License Agreements.
+vagrant@servidorUbuntu:~$ sudo -i
+root@servidorUbuntu:~# apt-get update
+Get:1 http://security.ubuntu.com/ubuntu jammy-security InRelease [129 kB]
+Hit:2 http://us.archive.ubuntu.com/ubuntu jammy InRelease
+Get:3 http://us.archive.ubuntu.com/ubuntu jammy-updates InRelease [128 kB]
+Get:4 http://security.ubuntu.com/ubuntu jammy-security/main amd64 Packages [2,558 kB]
+Get:5 http://us.archive.ubuntu.com/ubuntu jammy-backports InRelease [127 kB]
+Get:6 http://us.archive.ubuntu.com/ubuntu jammy-updates/main amd64 Packages [2,803 kB]
+Get:7 http://security.ubuntu.com/ubuntu jammy-security/main Translation-en [379 kB]
+Get:8 http://security.ubuntu.com/ubuntu jammy-security/restricted amd64 Packages [4,018 kB]
+Get:9 http://security.ubuntu.com/ubuntu jammy-security/restricted Translation-en [732 kB]
+Get:10 http://security.ubuntu.com/ubuntu jammy-security/universe amd64 Packages [993 kB]
+Get:11 http://security.ubuntu.com/ubuntu jammy-security/universe Translation-en [217 kB]
+Get:12 http://us.archive.ubuntu.com/ubuntu jammy-updates/main Translation-en [443 kB]
+Get:13 http://us.archive.ubuntu.com/ubuntu jammy-updates/restricted amd64 Packages [4,163 kB]
+Get:14 http://us.archive.ubuntu.com/ubuntu jammy-updates/restricted Translation-en [756 kB]
+Get:15 http://us.archive.ubuntu.com/ubuntu jammy-updates/universe amd64 Packages [1,226 kB]
+Get:16 http://us.archive.ubuntu.com/ubuntu jammy-updates/universe Translation-en [304 kB]
+Fetched 19.0 MB in 7s (2,764 kB/s)
+Reading package lists... Done
+root@servidorUbuntu:~# apt-get install -y net-tools
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+The following NEW packages will be installed:
+  net-tools
+0 upgraded, 1 newly installed, 0 to remove and 9 not upgraded.
+Need to get 204 kB of archives.
+After this operation, 819 kB of additional disk space will be used.
+Get:1 http://us.archive.ubuntu.com/ubuntu jammy-updates/main amd64 net-tools amd64 1.60+git20181103.0eebece-1ubuntu5.4 [204 kB]
+Fetched 204 kB in 1s (291 kB/s)
+Selecting previously unselected package net-tools.
+(Reading database ... 45239 files and directories currently installed.)
+Preparing to unpack .../net-tools_1.60+git20181103.0eebece-1ubuntu5.4_amd64.deb ...
+Unpacking net-tools (1.60+git20181103.0eebece-1ubuntu5.4) ...
+Setting up net-tools (1.60+git20181103.0eebece-1ubuntu5.4) ...
+Processing triggers for man-db (2.10.2-1) ...
+Scanning processes...
+Scanning linux images...
+
+Running kernel seems to be up-to-date.
+
+No services need to be restarted.
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu)
+ binaries on this host.
+root@servidorUbuntu:~# apt-get install -y vim
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+vim is already the newest version (2:8.2.3995-1ubuntu2.24).
+0 upgraded, 0 newly installed, 0 to remove and 9 not upgraded.
+root@servidorUbuntu:~#
